@@ -17,6 +17,7 @@ const SKILL_PAGES = [
   '/skills/persona-exorcist/',
   '/skills/ticket-driven-dev-harness/',
   '/skills/calculus-tutor/',
+  '/skills/research-prompt/',
 ];
 
 for (const path of SKILL_PAGES) {
@@ -221,15 +222,15 @@ test('calculus-tutor schema is an EducationalApplication with dates and features
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og-calculus-tutor-lattice\.png$/);
 });
 
-test('calculus-tutor is listed first on /skills and in llms.txt', async ({ page }) => {
+test('research-prompt is listed first on /skills and in llms.txt', async ({ page }) => {
   await page.goto('/skills/');
-  await expect(page.locator('.entry').first()).toHaveAttribute('href', '/skills/calculus-tutor/');
+  await expect(page.locator('.entry').first()).toHaveAttribute('href', '/skills/research-prompt/');
   // Skills are free and ungated; the index description used to say otherwise.
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /No email required/);
 
   const llms = await (await page.request.get('/llms.txt')).text();
-  expect(llms).toContain('(https://jscottchapman.com/skills/calculus-tutor/)');
+  expect(llms).toContain('(https://jscottchapman.com/skills/research-prompt/)');
 
-  const og = await page.request.get('/og-calculus-tutor-lattice.png');
+  const og = await page.request.get('/og-research-prompt-lattice.png');
   expect(og.status()).toBe(200);
 });

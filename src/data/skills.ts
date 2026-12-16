@@ -26,6 +26,13 @@ export const stampFor = (s: Skill) =>
 
 export const skills: Skill[] = [
   {
+    slug: 'research-prompt',
+    name: 'Research Prompt',
+    tagline: "Tell it what you want researched. It asks what you're missing, writes the prompt for your research agent, and checks what comes back.",
+    date: '2026-12-16',
+    origin: 'Written after teaching a teammate how I write research prompts, so the thinking about the thinking never gets skipped.',
+  },
+  {
     slug: 'calculus-tutor',
     name: 'Calculus Tutor',
     tagline: 'Share a calculus problem and it walks you through it one step at a time. You answer with a letter, so you never type math.',

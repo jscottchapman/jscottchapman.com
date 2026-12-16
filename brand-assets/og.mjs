@@ -97,6 +97,17 @@ const CARDS = [
     deckWidth: '40ch',
   },
   {
+    out: 'og-research-prompt-lattice.png',
+    tab: 'A free Claude skill',
+    label: 'Research Prompt',
+    headline: "Don't look under the street lamp.",
+    deck: "It asks what you're missing, writes the research prompt, and checks what comes back.",
+    footerLeft: 'jscottchapman.com / skills',
+    footerRight: 'J Scott Chapman',
+    headlineSize: 80,
+    deckWidth: '40ch',
+  },
+  {
     out: 'og-join-lattice.png',
     tab: 'One email, now and then',
     label: 'The list',

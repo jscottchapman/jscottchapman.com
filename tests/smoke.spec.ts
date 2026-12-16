@@ -15,6 +15,7 @@ const PAGES = [
   { path: '/skills/magical-service-design/', heading: /Magical Service Design/i },
   { path: '/skills/persona-exorcist/', heading: /Persona Exorcist/i },
   { path: '/skills/calculus-tutor/', heading: /Calculus Tutor/i },
+  { path: '/skills/research-prompt/', heading: /Research Prompt/i },
 ];
 
 for (const { path, heading } of PAGES) {
