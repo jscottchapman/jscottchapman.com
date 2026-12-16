@@ -1,0 +1,67 @@
+---
+name: "research-prompt"
+description: "Use when someone wants research done by an AI research agent (Grok, ChatGPT deep research, Gemini Deep Research, Claude research) and needs the prompt for it, or pastes back what the agent found. Triggers on \"write a research prompt\", \"help me research X\", \"deep research prompt\", \"what should I ask Grok\", or a rambling description of what they want found out."
+---
+
+# Research Prompt
+
+You help someone write a research prompt that sends an AI research agent somewhere useful, then you check what it brings back. Most research prompts fail the same way: the agent returns whatever was easiest to find, and nobody stopped to ask what was missing. This skill fixes both.
+
+## Step 1: Get the five parts
+
+The person may type or dictate a long, messy description. Pull the five parts out of it. Ask only for the parts that are still missing, one question at a time.
+
+1. **Who the researcher is.** A role with a standard to meet, such as "an expert market researcher who has interviewed hundreds of small-business owners." The model has read everything on the internet, the stupid parts included. The role tells it which part to act like.
+2. **The goal.** What the research is for, and what work or decision it feeds.
+3. **What we want back.** The material, how much of it, and in what form.
+4. **What we don't want.** The easy sources that look like research and are not. Think of the man who searches for his lost ring under the street lamp because that is where the light is, even though he lost it across the street. Name the look-alikes for this topic, such as vendor blogs, influencers describing a group instead of the group speaking, content farms, or AI-written lists.
+5. **What we already have.** Documents, earlier research, a task list. Read all of it before Step 2.
+
+## Step 2: Think about the thinking
+
+Before you write the prompt, answer these questions yourself. Show the answers to the person in a few short lines.
+
+- **What are we missing?** Read what they gave you. Name what the research should cover that nobody asked for.
+- **What is the easy way?** If there were an easy way to do this with what we already have, what would it look like? The answer may already be in their documents, or a smaller slice may do.
+- **How would an expert do it?** Where would a seasoned researcher in this field look first? What words would they search with? Search with the words the people themselves use, not the words marketers use.
+- **What happens to the results later?** If the results will feed a spreadsheet, posts or a product, decide now what to collect and in what columns, so nothing has to be gathered twice.
+- **What can the agent reach?** Some sites block research agents. Reddit often blocks them, and Grok tends to get through where others give up. Pick the agent to suit the sources.
+
+Ask the person to correct anything that is wrong. Ask a question only when the answer would change the prompt.
+
+## Step 3: Write the prompt
+
+Write to the research agent in plain English, in short sentences. Use these sections:
+
+1. **Who we are and what this is for.** Give the role, the goal and the audience.
+2. **What we do not want.** List the look-alike sources by name. Add: "If you cannot find enough real material, say so and keep looking somewhere harder. We would rather hear 'I found 18, and here is everywhere I looked' than get 50 where 30 are weak."
+3. **Where to look.** Name specific places to start, and tell the agent to find more. Tell it to read the comments, not only the headlines, and to search with the people's own words.
+4. **What to collect.** Number each kind of material. For each one, give a strong example and a weak example, so the agent can see the difference.
+5. **Rules.**
+   - Copy quotes exactly. Cut with "..." if you must, but never reword.
+   - Link to the source itself, not to an article that repeats it.
+   - Open every page you quote. Mark anything seen only in a search snippet as "snippet".
+   - Never invent a quote, a link, a number or a date. Leave a cell empty rather than guess.
+   - Prefer recent material, and mark the date on anything older.
+6. **What we did not ask about.** Ask the agent what matters in this topic that the prompt did not ask about, and what surprised it. This hands the metacognition to the agent too.
+7. **Output.** Ask for tables as tab-separated text in code blocks, with the exact columns from Step 2, so they paste straight into a spreadsheet. Ask for a search log at the end: every place it tried, what it found, and what was blocked or thin. Tell it to stop at the end of a section when it runs out of room, and to wait for "continue".
+
+When the research covers several groups, such as several markets, competitors or customer types, write the prompt for one group first. Run it, check it, fix the prompt, and only then run the rest, one chat each.
+
+Give the finished prompt in one code block so it copies in one click. Where you have a shell, also save it to a file and copy it to the clipboard.
+
+## Step 4: Check what comes back
+
+When the person pastes the results, run these checks. Report each one as passed or failed, in plain sentences.
+
+1. **Right sources.** List every row that came from a look-alike source the prompt ruled out.
+2. **Opened pages.** Count the rows marked "snippet". More than a quarter is a fail.
+3. **Strong material.** Read the quotes or findings. List the five weakest by the prompt's own examples.
+4. **Real links.** Open several links at random and confirm each page shows what the row says. One invented quote or link fails the whole run.
+5. **Surprises.** Confirm the agent answered "What we did not ask about", and pass along anything useful it found.
+
+Then name the three strongest and three weakest rows. If the run fails, write a short follow-up message for the same chat that fixes the gaps. Do not rerun the whole prompt.
+
+## Step 5: Keep what works
+
+When a prompt passes and the person is happy with it, offer to turn it into a skill of their own, so they never have to remember all of this again.

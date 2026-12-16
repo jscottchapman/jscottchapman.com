@@ -68,6 +68,17 @@ const countWord = words[count] ?? String(count);
             </div>
           )}
 
+          {featured.slug === 'research-prompt' && (
+            <div class="step">
+              <div class="step-head"><span>Before it writes</span><span>It asks</span></div>
+              <div class="step-body">
+                <p class="q">What am I missing?</p>
+                <p class="q">If there were an easy way to do this with what we have, what would it look like?</p>
+                <p class="q">How would an expert do it?</p>
+              </div>
+            </div>
+          )}
+
           <div class="feat-foot">
             <a class="btn primary pierced" href={`/skills/${featured.slug}/`}><span class="gl" aria-hidden="true"><svg class="g4"><use href="#g4" /></svg></span><span class="tx">Read it, take it</span></a>
             <p>Works in a Claude app, Claude in Chrome, or Claude Code.</p>
