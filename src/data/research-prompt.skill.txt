@@ -15,7 +15,7 @@ The person may type or dictate a long, messy description. Pull the five parts ou
 2. **The goal.** What the research is for, and what work or decision it feeds.
 3. **What we want back.** The material, how much of it, and in what form.
 4. **What we don't want.** The easy sources that look like research and are not. Think of the man who searches for his lost ring under the street lamp because that is where the light is, even though he lost it across the street. Name the look-alikes for this topic, such as vendor blogs, influencers describing a group instead of the group speaking, content farms, or AI-written lists.
-5. **What we already have.** Documents, earlier research, a task list. Read all of it before Step 2.
+5. **What we already have, and how we work.** Documents, earlier research, a task list. Also the context that makes the best way different for this person: who is on the team, their tools and budget, the deadline, what they tried before, what they will do with the results, and what they will never do. Read all of it before Step 2.
 
 ## Step 2: Think about the thinking
 
@@ -23,7 +23,7 @@ Before you write the prompt, answer these questions yourself. Show the answers t
 
 - **What are we missing?** Read what they gave you. Name what the research should cover that nobody asked for.
 - **What is the easy way?** If there were an easy way to do this with what we already have, what would it look like? The answer may already be in their documents, or a smaller slice may do.
-- **How would an expert do it?** Where would a seasoned researcher in this field look first? What words would they search with? Search with the words the people themselves use, not the words marketers use.
+- **What is the best way to do this for us?** The best way in general is the one every blog post already gives. Use what you learned in Step 1 about how these people work, and ask how an expert would do this for them, in their situation. Where would that expert look first? What words would they search with? Search with the words the people themselves use, not the words marketers use.
 - **What happens to the results later?** If the results will feed a spreadsheet, posts or a product, decide now what to collect and in what columns, so nothing has to be gathered twice.
 - **What can the agent reach?** Some sites block research agents. Reddit often blocks them, and Grok tends to get through where others give up. Pick the agent to suit the sources.
 
