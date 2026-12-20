@@ -38,13 +38,11 @@ for (const path of SKILL_PAGES) {
     // Email signup at the bottom (the reusable <Signup> component).
     await expect(page.locator('[data-signup]')).toHaveCount(1);
 
-    // Click-to-copy reacts to a click on every browser (success on Chromium,
-    // the ⌘C fallback where the clipboard API is unavailable). The first block
-    // is always SKILL.md; multi-file skills add more blocks below it.
+    // Chromium has clipboard permission. WebKit can offer a manual shortcut.
     const copyBtn = page.locator('[data-copy-btn]').first();
     await expect(copyBtn).toHaveText('Copy');
     await copyBtn.click();
-    await expect(copyBtn).toHaveText(/Copied|⌘C/);
+    await expect(copyBtn).toHaveText(browserName === 'chromium' ? 'Copied' : /^(Copied|Press ⌘C|Press Ctrl\+C)$/);
   });
 }
 
@@ -71,10 +69,17 @@ test('persona-exorcist shows its scripts alongside SKILL.md', async ({ page }) =
   await expect(blocks.filter({ hasText: 'persona-exorcist sweep' })).toHaveCount(1);
   await expect(blocks.filter({ hasText: 'def cmd_restore' })).toHaveCount(1);
 
-  // Each copy button works independently.
+  // Without clipboard access, select only the requested file for manual copying.
+  const shortcut = await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    return /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘C' : 'Ctrl+C';
+  });
   const lastCopy = page.locator('[data-copy-btn]').last();
   await lastCopy.click();
-  await expect(lastCopy).toHaveText(/Copied|⌘C/);
+  await expect(lastCopy).toHaveText(`Press ${shortcut}`);
+  const selected = await page.evaluate(() => window.getSelection()?.getRangeAt(0).toString());
+  expect(selected).toBe(await blocks.last().textContent());
+  await expect(page.locator('[data-copy-btn]').first()).toHaveText('Copy');
 });
 
 test('persona-exorcist download is a complete zip bundle', async ({ page }) => {
