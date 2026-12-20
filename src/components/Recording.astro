@@ -1,0 +1,7 @@
+---
+interface Props { youtubeId: string; title: string }
+const { youtubeId, title } = Astro.props;
+---
+<iframe class="recording" title={`Screen recording · ${title}`}
+  src={`https://www.youtube-nocookie.com/embed/${youtubeId}`} loading="lazy" allowfullscreen
+  allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>

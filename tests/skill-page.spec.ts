@@ -8,7 +8,7 @@ import { inflateRawSync } from 'node:zlib';
 // Issue #9: a skill can be a multi-file bundle. Persona Exorcist ships scripts
 // (sweep.py / scrub.py) that its SKILL.md tells you to run, so the page shows
 // those scripts as extra source blocks and the download is a complete .zip of
-// the whole skill folder — not a lone SKILL.md that references missing files.
+// the whole skill folder – not a lone SKILL.md that references missing files.
 // The single-file skill (magical-service-design) keeps its one block + .skill
 // download, which is the point of checking both: the layout serves both shapes.
 
@@ -57,11 +57,12 @@ test('single-file skill shows exactly one source block', async ({ page }) => {
 test('persona-exorcist shows its scripts alongside SKILL.md', async ({ page }) => {
   await page.goto('/skills/persona-exorcist/');
 
-  // SKILL.md + sweep.py + scrub.py = three source blocks, each with its own copy.
-  await expect(page.locator('.source')).toHaveCount(3);
-  await expect(page.locator('[data-copy-btn]')).toHaveCount(3);
+  // SKILL.md + sweep.py + scrub.py + reference guide = four source blocks, each with its own copy.
+  await expect(page.locator('.source')).toHaveCount(4);
+  await expect(page.locator('[data-copy-btn]')).toHaveCount(4);
+  await expect(page.locator('.source-name', { hasText: 'references/surfaces.md' })).toHaveCount(1);
 
-  // The script blocks are labelled (scope to the label bar — the filenames also
+  // The script blocks are labelled (scope to the label bar – the filenames also
   // appear inside SKILL.md and the script bodies) and actually carry the script
   // source, so the page no longer references code it doesn't show.
   await expect(page.locator('.source-name', { hasText: 'scripts/sweep.py' })).toHaveCount(1);
@@ -94,17 +95,17 @@ test('ticket-driven-dev-harness shows its reference files alongside SKILL.md', a
   await page.goto('/skills/ticket-driven-dev-harness/');
 
   // SKILL.md + references/trackers.md + references/testing.md = three source
-  // blocks, each with its own copy button — the page shows every file the
+  // blocks, each with its own copy button – the page shows every file the
   // bundle ships, not just the spine.
   await expect(page.locator('.source')).toHaveCount(3);
   await expect(page.locator('[data-copy-btn]')).toHaveCount(3);
 
-  // The reference blocks are labelled (scope to the label bar — these filenames
+  // The reference blocks are labelled (scope to the label bar – these filenames
   // also appear inside SKILL.md's own prose) and carry the real reference text.
   await expect(page.locator('.source-name', { hasText: 'references/trackers.md' })).toHaveCount(1);
   await expect(page.locator('.source-name', { hasText: 'references/testing.md' })).toHaveCount(1);
   // Assert the reference *bodies* are on the page, using strings that live only
-  // in each reference file — not phrases SKILL.md also quotes, which would match
+  // in each reference file – not phrases SKILL.md also quotes, which would match
   // the spine block too.
   const blocks = page.locator('.source pre');
   await expect(blocks.filter({ hasText: 'ankitpokhrel/jira-cli' })).toHaveCount(1); // trackers.md only
@@ -112,9 +113,7 @@ test('ticket-driven-dev-harness shows its reference files alongside SKILL.md', a
 });
 
 test('skill pages carry datePublished/dateModified in the SoftwareApplication schema', async ({ page }) => {
-  // Schema-only dating: the page shows no visible date (a skill is an evergreen
-  // tool), but the JSON-LD must carry the freshness signal for search + AI
-  // engines. The dates come from src/data/skills.ts.
+  // Both the visible stamp and the JSON-LD come from src/data/skills.ts.
   await page.goto('/skills/ticket-driven-dev-harness/');
   const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
   const schema = JSON.parse(ld ?? '{}');
@@ -142,7 +141,7 @@ test('click-to-copy puts the on-page skill source on the clipboard', async ({ pa
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 
   await page.goto('/skills/persona-exorcist/');
-  // Scope to the first block (SKILL.md) — the page now has several.
+  // Scope to the first block (SKILL.md) – the page now has several.
   const firstCopy = page.locator('[data-copy-btn]').first();
   await firstCopy.click();
   await expect(firstCopy).toHaveText(/Copied/);
@@ -176,7 +175,7 @@ test('magical-service-design source asks the fun question and has no em dashes',
   await page.goto('/skills/magical-service-design/');
   const source = (await page.locator('[data-copy-source]').first().textContent()) ?? '';
   expect(source).toContain('What if this was really fun?');
-  expect(source).not.toContain('—');
+  expect(source).not.toContain('\u2014');
 });
 
 test('magical-service-design download carries the same SKILL.md the page shows', async ({ page }) => {
@@ -199,7 +198,7 @@ test('calculus-tutor shows one SKILL.md block and its download matches the page'
   await expect(page.locator('.source')).toHaveCount(1);
   const onPage = (await page.locator('[data-copy-source]').first().textContent())?.trim() ?? '';
   expect(onPage).toContain('name: "calculus-tutor"');
-  expect(onPage).not.toContain('—');
+  expect(onPage).not.toContain('\u2014');
 
   const dl = page.locator('a.download');
   await expect(dl).toHaveAttribute('href', '/downloads/calculus-tutor.skill');
@@ -219,7 +218,7 @@ test('calculus-tutor schema is an EducationalApplication with dates and features
   expect(schema.url).toBe('https://jscottchapman.com/skills/calculus-tutor/');
   expect(schema.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   expect(Array.isArray(schema.featureList) && schema.featureList.length).toBeTruthy();
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og-calculus-tutor-lattice\.png$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og-skills-calculus-tutor-alpine\.png$/);
 });
 
 test('research-prompt is listed first on /skills and in llms.txt', async ({ page }) => {
@@ -231,6 +230,6 @@ test('research-prompt is listed first on /skills and in llms.txt', async ({ page
   const llms = await (await page.request.get('/llms.txt')).text();
   expect(llms).toContain('(https://jscottchapman.com/skills/research-prompt/)');
 
-  const og = await page.request.get('/og-research-prompt-lattice.png');
+  const og = await page.request.get('/og-skills-research-prompt-alpine.png');
   expect(og.status()).toBe(200);
 });

@@ -1,0 +1,19 @@
+---
+import Arrow from './Arrow.astro';
+import { cases } from '../data/projects';
+---
+{cases.map(item => (
+  <article id={item.slug}>
+    <div class="skilltitle">
+      <h3><a href={item.href}>{item.name} <Arrow /></a></h3>
+      <span class="meta">{item.years}</span>
+    </div>
+    <p>{item.description}</p>
+    {item.slug === 'techfix' && (
+      <details>
+        <summary>Figures I’m still checking</summary>
+        <p>I haven’t confirmed these figures yet. The draft reports +100% engagement year over year and 10 hours of admin time recovered each week.</p>
+      </details>
+    )}
+  </article>
+))}

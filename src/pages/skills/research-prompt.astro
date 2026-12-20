@@ -3,7 +3,7 @@ import SkillPage from '../../layouts/SkillPage.astro';
 import skillSource from '../../data/research-prompt.skill.txt?raw';
 
 const description =
-  'A free Claude skill that writes research prompts for AI research agents like Grok and ChatGPT deep research. It asks what you are missing before it writes, then checks what the agent brings back.';
+  'A free Claude skill that asks what’s missing, writes the prompt for your research agent and checks what comes back.';
 
 // featureList restates what SKILL.md does, in plain lines answer engines can lift.
 const featureList = [
@@ -18,11 +18,7 @@ const featureList = [
 
 <SkillPage
   slug="research-prompt"
-  name="Research Prompt"
   description={description}
-  ogImage="/og-research-prompt-lattice.png"
-  standfirst="Tell it what you want researched. It asks what you're missing, writes the prompt for your research agent, and checks what comes back."
-  sourceLabel="research-prompt / SKILL.md"
   source={skillSource}
   download="/downloads/research-prompt.skill"
   downloadBlurb="Works in a Claude app, Claude in Chrome, or Claude Code. Drop it in, then describe what you want researched."
@@ -31,5 +27,5 @@ const featureList = [
   <p>I was showing a teammate how I write a research prompt. Most of it is the usual: who the AI should be, what we're trying to do, what we want back, and what we don't.</p>
   <p>One "don't" I always add: don't look under the street lamp just because that's where the light is. Search results are full of stuff that looks like research and isn't.</p>
   <p>The part people skip is metacognition, which is just thinking about thinking. Before the research starts, ask: What am I missing? If there were an easy way to do this with what we have, what would it look like? What would be the best way to do this for us, given how we work?</p>
-  <p>This skill asks those questions for you, writes the prompt for whatever research agent you use, and checks the results before you trust them. The whole thing is right here. Read it, copy it, or download it.</p>
+  <p>This skill asks those questions for you, writes the prompt for whatever research agent you use, and checks the results before you trust them.</p>
 </SkillPage>

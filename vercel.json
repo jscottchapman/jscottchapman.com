@@ -1,2 +1,6 @@
-{}
-
+{
+  "redirects": [
+    { "source": "/notes/", "destination": "/log/", "permanent": true },
+    { "source": "/notes/:slug/", "destination": "/log/:slug/", "permanent": true }
+  ]
+}

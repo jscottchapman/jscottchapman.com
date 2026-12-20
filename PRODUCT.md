@@ -1,57 +1,49 @@
-# Product
+# J Scott Chapman
 
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
 
-web
+Web. Astro on Vercel. The site is prerendered except for the Beehiiv subscription and Resend contact endpoints.
 
 ## Users
 
-Primary (confirmed 2026-10-28): people who find J Scott Chapman through his free Claude skills and his notes. They are builders and AI tinkerers who use Claude, Claude Code, or Claude in Chrome. They arrive from a LinkedIn post, a search, or an AI answer engine, usually landing on one skill page or one note. Their job: understand what the skill does, read or copy its source, download it, and decide whether to follow along by newsletter.
-
-Secondary: potential consulting clients deciding whether to hire him as an AI product consultant. The Work and About pages and the homepage close ("let's talk") serve them.
+Builders who use Claude usually arrive at a specific skill through LinkedIn or search. They need to read the real source, copy it, download it and see what I use it for. Small business owners want to see the person, the work and evidence of what happened. Give them one clear “Book a call” link to [TimeTuna](https://timetuna.com/j-scott-chapman-2026).
 
 ## Product Purpose
 
-jscottchapman.com is the personal site of J Scott Chapman, an AI product consultant in Missoula, Montana. It gives away Claude skills he built for his own work, publishes short notes on building and AI tooling, and shows case studies of software he built end to end. Success is a skill download, a newsletter signup, or (for clients) an email or intro call.
+I’m an AI product consultant in Missoula, Montana. I build software end to end, stay close to the people using it and find out whether it worked. I publish what I learn while I build.
 
-## Positioning
+My first consulting engagement has a fixed scope and a fixed price. Teams and meetup organizers can invite me to lead a workshop on building a first Claude skill. A cohort class covers skills, harnesses and software factories. The writing may become a book later. Coaching stays separate under Do It True.
 
-The skills are real tools he uses himself, shown in full on the page (source, copy button, download), free with no email gate. The case studies are solo, end-to-end builds with measured outcomes, by someone who came to code from running fire protection crews at a nuclear plant.
+## Writing and authorship
+
+Scott writes every article, note and log entry. Keep his words intact, including titles and descriptions. Never generate or rewrite entries, or turn conversations, planning notes or design discussions into posts. Keep suggested topics and questions private. AI can help with general site copy and layout.
+
+Publish only when Scott supplies the final text and asks to publish it. A log file stays private by default. Set `draft: false` explicitly to include it in the site.
 
 ## Operating Context
 
-- Astro 6 on Vercel, mostly prerendered static pages; one serverless function (`/api/subscribe`) posts signups to Beehiiv.
-- Pages: `/` (home), `/work/`, `/about/`, `/notes/` (Markdown content collection), `/skills/` index plus one page per skill, `/join/` (stand-alone signup).
-- Skill pages all render through `src/layouts/SkillPage.astro`; shared chrome lives in `src/layouts/Base.astro` and `src/styles/global.css`.
-- Every new page ships a 1200x630 share card made by `brand-assets/og.mjs`.
-- Playwright smoke tests (`npm test`, Desktop Chrome and Mobile Safari) assert visitor-visible behavior: headings, copy buttons, downloads, signup, schema, OG tags.
-
-## Capabilities and Constraints
-
-- Skills are free and never gated. The signup is optional and sits below the skill.
-- SEO and AEO matter: JSON-LD schema, canonical links, sitemap lastmod, OG cards, and a hand-maintained `public/llms.txt` must survive any redesign.
-- Google Analytics (GA4) tag stays sitewide.
+- The homepage starts with the current project, followed by the newest entries, free skills, ways to learn, current work, case studies, proof, newsletter and contact.
+- My current project is a native Mac terminal for coding agents including Claude Code and Codex, with access from other devices. Moving images into a terminal quickly was the starting point. The app has no public download or source link yet. Treat the proposed workflows as design goals until a build establishes what works.
+- `src/data/projects.ts` lists the featured build, current work, published skills and completed client projects. The directory at `/projects/` links to their canonical pages. Set the current project's optional `artifact` to a real label and URL when available. Set `youtubeId` for a screen recording.
+- Every update starts as Markdown in `src/content/log/`. Add a unique filename, title, description and ISO date. Optional `projects` is an array of slugs from the directory. Entries appear newest first on the log, on each matching project and, for recent entries, the homepage. The optional `youtubeId` embeds a recording. Old notes redirect to the log.
+- Publish here before sharing to LinkedIn, X, YouTube and a weekly Beehiiv email. Sharing and email distribution remain editorial steps.
+- Skills live at `/skills/<slug>/`. Keep entries in `src/data/skills.ts` newest first, with real dates, taglines and origins. The shared layout shows each file and a download before any ask. Rebuild multi-file archives with `node brand-assets/skill-bundle.mjs --force` when sources change.
+- Contact opens `/contact/`. Private messages go only to `scott@ravenviewservices.com`. Use the visitor’s address for replies. Keep this form separate from Beehiiv and the TimeTuna booking link.
+- Vercel production uses `CONTACT_FROM_EMAIL` set to `contact@mail.ravenviewservices.com` and a server-only `RESEND_API_KEY` with sending access limited to that subdomain. Confirm verification in Resend before launch. Keep existing Google inbound mail routes intact when maintaining DNS. Without a key, visitors can open a draft in their mail app or copy their message. The contact endpoint supports retries with the same idempotency key.
+- Keep the newsletter optional. The class form uses the same publication and discloses occasional notes. The server adds the `cohort-waitlist` tag to the subscription and confirms the waitlist only after tagging succeeds. Beehiiv credentials stay server-side in `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID`.
+- The workshop is available by invitation. Link to `/contact/?topic=workshop` with an editable subject and a prompt about the group. Keep the cohort waitlist separate. Never invent price, dates, seat limits or demand.
+- Run `npm run build`, then `node brand-assets/og.mjs --force` to refresh 1200 × 630 social cards from page metadata. Rebuild before testing the production output. Commit the generated PNGs and keep legacy URLs available. Maintain canonical URLs, JSON-LD, GA4, sitemap dates and `public/llms.txt`. Run `npm test` for Chrome and Mobile Safari.
 
 ## Brand Commitments
 
-- The name is always "J Scott Chapman", never "J. Scott".
-- No em dashes anywhere, in copy or headings.
-- Voice: short, plain, first person, share-not-sell. Show the artifact in place rather than describing it.
-- The June 2026 field-journal look (cream paper, terracotta accent, newspaper styling with section numbers and hairline rules) is retired as of 2026-10-28. Scott found it "too Claude-y" and wants a fresh start. Keep only content and pages from it.
+Always use J Scott Chapman. Write in first person, with short plain sentences. No em dashes or sales pressure. End each free item with one optional ask. Keep source and downloads open to everyone. The AI portrait with red glasses and the original photograph both come from Scott. Identify them accurately.
 
 ## Evidence on Hand
 
-- Case studies: TechFix SMS (2025, +100% engagement YoY, 10 admin hours/week recovered), Morphose (2019 to 2022, HIPAA 3D physical therapy platform, 850+ animations, solo developer), CGM visualization at Estenda Solutions (2019, BLE to cloud pipeline, pharma customer).
-- Free skills: Calculus Tutor, Ticket-Driven Dev Harness, Persona Exorcist, Magical Service Design (sources in `src/data/`).
-- Notes: one published note in `src/content/notes/`.
-- Background: founder of Ravenview Services (2016), four AWS AI/ML certifications (2025), conference talks at Big Sky Dev Con and Carolina Code Conference.
-- No testimonials, client logos, or photography of Scott exist in the repo. Do not invent them.
-
-## Product Principles
-
-- Show the real thing: the skill's source, the outcome's number, the actual note.
-- Free means free: no gate, no upsell between a visitor and the download.
-- Plain words over persuasion.
-- Every page is findable and citable by search and AI engines.
+- TechFix SMS, 2025. The draft reports +100% engagement year over year and 10 hours recovered per week. Both numbers are unconfirmed. Keep that qualification visible wherever the numbers appear. Scott may replace this case later.
+- Morphose, 2019 to 2022. Sole developer of a HIPAA-compliant physical therapy platform with 850+ interactive 3D exercise animations.
+- Current work includes the published MCP server for Music Unincorporated and Name My Offer at Do It True, which is in progress. Link the server to the [setup guide](https://www.musicunincorporated.com/help#connect-an-ai-app-guide) and Name My Offer to the tool itself. Keep project descriptions factual and leave stories, outcomes and log entries to Scott.
+- Lowell Greene of TechFix / ATG supplied the testimonial in `src/components/Testimonial.astro`. Keep the wording and attribution intact.
+- Free Missoula Public Library talk with a site built and deployed from a spoken prompt in about six minutes. Talks at Big Sky Dev Con and Carolina Code Conference. Four AWS AI/ML certifications.

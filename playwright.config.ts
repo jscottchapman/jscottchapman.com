@@ -32,6 +32,7 @@ export default defineConfig({
   // separately in CI.)
   webServer: {
     command: 'npm run dev -- --port ' + PORT,
+    env: { ASTRO_SMOKE_TEST: '1' },
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

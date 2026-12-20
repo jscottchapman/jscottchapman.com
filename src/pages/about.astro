@@ -3,114 +3,64 @@ import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 import PageHead from '../components/PageHead.astro';
 import Panel from '../components/Panel.astro';
+import Portrait from '../components/Portrait.astro';
+import Proof from '../components/Proof.astro';
 
 const faq = [
   {
-    q: "What if you don't already know my industry?",
-    a: "I've worked across pharma, education, physical therapy, continuous glucose monitoring, medical devices, and now AI/ML platforms. The pattern that holds across all of them: the technical surface keeps changing, but the work doesn't. Figure out the actual problem, ship something useful, find out whether it helped. I get up to speed by sitting close to the people who already know the domain, then build from there.",
+    q: 'What if you don’t know my industry?',
+    a: 'I learn by sitting with the people who do. That’s how I’ve worked in pharma, education, physical therapy, medical devices and AI.',
   },
   {
-    q: "How do you actually measure whether something worked?",
-    a: "It depends on what we shipped. For TechFix it was student engagement and admin hours recovered. For Morphose it was clinician adoption and patient adherence. The trick isn't picking the metric. It's naming it before you build and then being willing to look at it honestly afterward. Most projects skip the second part.",
+    q: 'How do you measure whether something worked?',
+    a: 'We name the measure before we build. For TechFix, I looked at student engagement and time spent on admin. For Morphose, I wanted to know whether clinicians used it and patients kept up with their exercises.',
   },
   {
-    q: "Why solo? Why not build out a team?",
-    a: "I've worked in teams, on contracts, as a founder, and as the only engineer in the room. Solo isn't a permanent religion. It's the configuration where I add the most value, because the value lives in the gap between customer, code, and outcome. That gap doesn't survive being handed off across three departments.",
+    q: 'Why work solo?',
+    a: 'I’ve worked on teams, on contract, as a founder and as the only engineer. I like being able to take something a customer shows me in the morning and fix it myself.',
   },
   {
-    q: "You're in Montana. Does that get in the way?",
-    a: "Mountain Time overlaps cleanly with most US business hours and most of Europe before lunch. I've worked async with teams across four continents. Remote and async aren't a perk for me. They're how I work best, and have for a decade.",
+    q: 'Does being in Montana get in the way?',
+    a: 'Mountain Time overlaps with most US business hours and with Europe in the morning. I’ve worked with teams across four continents, often asynchronously.',
   },
   {
-    q: "What kind of work won't you take on?",
-    a: "Anything where I can't get close to the people who have to use the thing. Anything where “success” is defined as “shipped” rather than “did the thing we said it would do.” Anything where the only success metric lives in a slide deck.",
+    q: 'What work do you turn down?',
+    a: 'I need access to the people using the software and a way to check the results after launch. I pass when I can’t get those.',
   },
 ];
+const schema = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 ---
-
-<Base
-  title="About · J Scott Chapman"
-  description="How I work, where it came from, and the questions I tend to get before an engagement."
->
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  })} />
-
-  <PageHead
-    title="How I work."
-    deck="If you're trying to figure out whether to bring me in, this is what you're actually buying, and where the whole approach came from."
-  />
-
-  <!-- SHAPE OF THE WORK -->
-  <Panel title="What this looks like on a Tuesday" id="shape-h">
-    <div class="spread">
-      <div class="col">
-        <h3>What the work is</h3>
-        <p class="head">The job, on a normal day.</p>
-        <ul>
-          <li><div><b>Sitting with the actual user.</b><span>On a call, in their tool, in their office. Watching what they actually do, not what the spec says they do.</span></div></li>
-          <li><div><b>Troubleshooting the technical layer myself.</b><span>Reading logs, fixing configs, writing the integration. The customer doesn't need an escort.</span></div></li>
-          <li><div><b>Translating what the customer means into what the product needs.</b><span>The signal is usually buried in the third thing they say, not the first.</span></div></li>
-          <li><div><b>Writing the automation when something gets repetitive.</b><span>If I do a task more than three times by hand, something's wrong.</span></div></li>
-          <li><div><b>Staying past the launch.</b><span>The first three weeks are when you find out what's actually true.</span></div></li>
-        </ul>
-      </div>
-      <div class="col inverse">
-        <h3>What the work isn't</h3>
-        <p class="head">What I don't sign up for.</p>
-        <ul>
-          <li><div><b>Treating every account the same.</b><span>The template approach is a leading indicator of churn.</span></div></li>
-          <li><div><b>Shipping and walking away.</b><span>If I don't know whether it worked, I haven't finished.</span></div></li>
-          <li><div><b>Pretending I don't know how the code works.</b><span>I do. It's faster for everyone if I read the stack trace myself.</span></div></li>
-          <li><div><b>Building features for a deck.</b><span>If we can't define how we'll measure whether it worked, that's a real conversation to have first.</span></div></li>
-        </ul>
-      </div>
+<Base title="How I work · J Scott Chapman" description="I’m an AI product consultant in Missoula, Montana. Here’s how I work with clients and how I got here." {schema}>
+  <PageHead title="How I work" deck="I’m J Scott Chapman, an AI product consultant in Missoula, Montana. I build software end to end and stick around to see whether it helped." />
+  <section class="bio listing pad">
+    <figure>
+      <Portrait />
+      <figcaption>Select the portrait to switch between my AI portrait and the original photo.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>A day on the job</h2>
+      <p>I watch someone do their work, in their office or on a call. I ask about the parts they have to do by hand. Often the most useful thing I hear comes a few questions in.</p>
+      <p>I read the logs, fix the configuration and write the integration myself. If I do the same task more than three times by hand, I look for a way to automate it.</p>
+      <p>We agree on what success looks like before I build. I stay close through the first weeks after launch to see what we got right and what needs to change.</p>
+      <Proof />
     </div>
-  </Panel>
-
-  <!-- ORIGIN -->
-  <Panel title="An unconventional path to staying close to the customer" id="origin-h">
-    <div class="chapter">
-      <div class="prose">
-        <p>Ten years ago I was running fire protection crews at a nuclear plant in South Carolina. It's a job where the cost of a small mistake is well-documented and the cost of a careful one is invisible. You learn fast to be the second kind of person.</p>
-        <p>I taught myself to code on nights and weekends because I wanted to build things that helped people more than once a decade. I started small, took freelance work, and kept getting deeper into the part of the job nobody else wanted: figuring out what the customer actually needed, not what they'd asked for.</p>
-        <p>The technical side opened up from there: health-tech engineering, HIPAA platforms, eventually agentic AI systems on Bedrock and four AWS AI/ML certifications in 2025. But the through-line never changed. The most useful thing I've ever done is stay close to the person trying to use the thing.</p>
-      </div>
-      <ol class="timeline">
-        <li><span class="t-yr">2010s</span><span class="t-body"><b>Nuclear plant, SC</b><span>Running fire protection crews. Low-tolerance environment, well-documented consequences.</span></span></li>
-        <li><span class="t-yr num">2015</span><span class="t-body"><b>Taught myself to code</b><span>First production app. The keyboard turned out to be more useful than the clipboard.</span></span></li>
-        <li><span class="t-yr num">2016</span><span class="t-body"><b>Founded Ravenview Services</b><span>Started talking to founders directly. No layer between me and the customer.</span></span></li>
-        <li><span class="t-yr num">2019</span><span class="t-body"><b>Estenda Solutions</b><span>BLE pipelines for medical devices. Pharma customers. Regulated work.</span></span></li>
-        <li><span class="t-yr num">2019 to 2022</span><span class="t-body"><b>Morphose</b><span>Three years building a HIPAA platform end-to-end. Solo.</span></span></li>
-        <li><span class="t-yr num">2024 to 2025</span><span class="t-body"><b>AWS AI/ML × 4</b><span>Bedrock, agentic systems, LLM orchestration. The actual stuff, not the deck stuff.</span></span></li>
-        <li class="now"><span class="t-yr num">2026 on</span><span class="t-body"><b>Wherever the loop needs closing</b><span>Open to the next thing where staying close to the customer is the job, not a side effect.</span></span></li>
-      </ol>
-    </div>
-  </Panel>
-
-  <!-- FAQ -->
-  <Panel title="Things people tend to ask" id="faq-h">
-    <div class="faq">
-      {faq.map((f) => (
-        <details>
-          <summary><span class="q">{f.q}</span><span class="mk" aria-hidden="true"></span></summary>
-          <p class="a">{f.a}</p>
-        </details>
-      ))}
-    </div>
-  </Panel>
-
-  <section class="wrap sec">
-    <Signup
-      campaign="about"
-      heading="Want the occasional note?"
-      body="I write the odd piece on building, shipping, and staying close to the customer. Drop your email and I'll send them along. Nothing else."
-    />
   </section>
+  <Panel title="How I got here">
+    <div class="prose">
+      <p>I ran fire protection crews at a nuclear plant in South Carolina. A small mistake could have serious consequences. When we got it right, most people never knew.</p>
+      <p>I taught myself to code on nights and weekends. I shipped my first production app in 2015 and founded Ravenview Services in 2016. I wanted to talk directly to the people I was building for.</p>
+      <p>From 2019 to 2022 I built Morphose, a HIPAA-compliant physical therapy platform. Later I built AI systems on Amazon Bedrock and earned four AWS AI/ML certifications in 2025.</p>
+    </div>
+  </Panel>
+  <Panel title="Questions I get">
+    <div class="faq">
+      {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </Panel>
+  <Signup campaign="about" />
 </Base>

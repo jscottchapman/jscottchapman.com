@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import ProjectLog from '../../components/ProjectLog.astro';
+import { currentWork } from '../../data/projects';
+
+export function getStaticPaths() {
+  return currentWork.map(item => ({ params: { slug: item.slug }, props: item }));
+}
+type Props = typeof currentWork[number];
+const { slug, name, organization, status, description, detail, artifact } = Astro.props;
+---
+<Base title={`${name} for ${organization} · J Scott Chapman`} {description}>
+  <div class="reading">
+    <a class="home" href="/work/"><Arrow direction="back" /> Work</a>
+    <h1>{name}</h1>
+    <div class="metadata">{organization} <span class="status">{status}</span></div>
+    <div class="prose">
+      <p>{description}</p>
+      <p>{detail}</p>
+      <p><a href={artifact.url}>{artifact.label} <Arrow direction="out" /></a></p>
+    </div>
+  </div>
+  <ProjectLog {slug} />
+</Base>

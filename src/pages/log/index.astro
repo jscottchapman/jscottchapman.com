@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import LogList from '../../components/LogList.astro';
+import PageHead from '../../components/PageHead.astro';
+import Signup from '../../components/Signup.astro';
+import { entriesFor } from '../../data/log';
+
+const entries = await entriesFor();
+const description = 'I keep a dated record of what I’m building, what I’ve tried and what I’ve learned.';
+---
+<Base title="Build log · J Scott Chapman" description={description} schema={{ '@type': 'Blog' }}>
+  <PageHead title="Log" deck={description} />
+  <section class="pad" aria-label="All entries"><LogList entries={entries} standalone /></section>
+  <Signup campaign="log" />
+</Base>

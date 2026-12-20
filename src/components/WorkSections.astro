@@ -1,0 +1,20 @@
+---
+import Arrow from './Arrow.astro';
+import CaseList from './CaseList.astro';
+import Panel from './Panel.astro';
+import { currentWork } from '../data/projects';
+---
+<Panel title="Current work" id="work">
+  {currentWork.map(project => (
+    <article>
+      <div class="skilltitle">
+        <h3><a href={project.href}>{project.name} <Arrow /></a></h3>
+        <span class="meta">{project.organization}</span>
+      </div>
+      <p>{project.description}</p>
+    </article>
+  ))}
+</Panel>
+<Panel title="Case studies" id="case-studies">
+  <CaseList />
+</Panel>

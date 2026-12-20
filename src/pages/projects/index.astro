@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projects } from '../../data/projects';
+---
+<Base title="Projects · J Scott Chapman" description="My current build, free Claude skills and client projects.">
+  <PageHead title="Projects" deck="What I’m building and what I’ve finished. Each project has its own log." />
+  <section class="items pad" aria-label="All projects">
+    {projects.map(p => (
+      <article>
+        <div class="skilltitle">
+          <h2><a href={p.href}>{p.name} <Arrow /></a></h2>
+          <span class="meta">{p.status}</span>
+        </div>
+        <p>{p.description}</p>
+      </article>
+    ))}
+  </section>
+</Base>

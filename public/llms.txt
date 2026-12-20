@@ -1,12 +1,18 @@
 # J Scott Chapman
 > AI product consultant. Builds software end-to-end, stays close to the people using it, and finds out whether it actually worked.
 
-## About
-- [Homepage](https://jscottchapman.com/): A short editorial-style intro: who I am, a few case studies, and recent notes.
-- [Work](https://jscottchapman.com/work/): Full case studies. TechFix SMS, Morphose (HIPAA physical therapy), and a continuous glucose monitor visualization pipeline.
-- [About](https://jscottchapman.com/about/): How I work, where it came from, and common questions.
-- [Notes](https://jscottchapman.com/notes/): Short pieces on building, shipping, and AI tooling.
-- [Skills](https://jscottchapman.com/skills/): Reusable Claude Code skills, free, no email required.
+## Site
+- [Homepage](https://jscottchapman.com/): What I’m building now, my latest log entries, free skills, case studies and contact details.
+- [Projects](https://jscottchapman.com/projects/): Current builds, skills and completed client work with their project logs.
+- [A terminal for coding agents](https://jscottchapman.com/projects/terminal/): I’m designing a native Mac terminal for Claude Code and Codex with access from other devices. The project is in design.
+- [Log](https://jscottchapman.com/log/): Dated updates on what I build and learn.
+- [This site has notes now](https://jscottchapman.com/log/why-this-site-has-notes-now/): May 20, 2026.
+- [Work](https://jscottchapman.com/work/): Current projects and completed case studies.
+- [About](https://jscottchapman.com/about/): How I work, my background and common questions.
+- [Skills](https://jscottchapman.com/skills/): Free Claude skills, no email required.
+- [Book a call](https://timetuna.com/j-scott-chapman-2026): My first consulting engagement has a fixed scope and price.
+- [Learn with me](https://jscottchapman.com/#learn): Invite me to lead a workshop on building a first Claude skill for your team or meetup. The cohort class has a separate waitlist.
+- [Newsletter](https://jscottchapman.com/join/): The occasional note, by email.
 
 ## Skills
 Free Claude skills (Claude Code or a Claude app), no email required. Each page shows the full source on the page and offers a download.
@@ -23,18 +29,16 @@ Free Claude skills (Claude Code or a Claude app), no email required. Each page s
 - Four AWS AI/ML certifications (2025)
 - Conference speaker at Big Sky Dev Con and Carolina Code Conference
 - Based in Missoula, Montana (Mountain Time)
+- At a free Missoula Public Library talk, I built and deployed a website from a spoken prompt in about six minutes.
 
 ## Notable Work
-- TechFix SMS (2025): Personalized SMS engagement platform. Student engagement increased 100% year over year; 10 admin hours/week recovered.
-- Morphose (2019–2022): HIPAA-compliant 3D physical therapy platform with 850+ exercise animations, sole developer.
-- CGM Visualization (2019, at Estenda Solutions): Clinical dashboard for continuous glucose monitor data. BLE device-to-cloud pipeline.
-
-## How I Work
-- I close the loop: build, ship, measure, talk to whoever's using it, fix what was actually wrong.
-- I work solo because the value lives in the gap between customer, code, and outcome, and that gap doesn't survive a handoff.
-- I won't take on work where success is defined as "shipped" rather than "did the thing we said it would do."
+- [MCP server for Music Unincorporated](https://jscottchapman.com/projects/music-unincorporated-mcp/) (published). Musicians can check sales by track and draft releases in Claude. [Setup guide](https://www.musicunincorporated.com/help#connect-an-ai-app-guide).
+- [Name My Offer](https://jscottchapman.com/projects/name-my-offer/) (in progress). I’m building a Do It True tool to help people in the trades name an offer and draft an ad.
+- [TechFix SMS](https://jscottchapman.com/work/techfix/) (2025). Personalized study links for students. Outcome figures remain unconfirmed.
+- [Morphose](https://jscottchapman.com/work/morphose/) (2019 to 2022). I was the sole developer of a HIPAA-compliant physical therapy platform with 850+ interactive 3D exercise animations.
 
 ## Contact
+- [Write to me](https://jscottchapman.com/contact/). Private messages go to scott@ravenviewservices.com.
 - Website: https://jscottchapman.com
 - GitHub: https://github.com/JScottChapman
 - LinkedIn: https://www.linkedin.com/in/rvnvw/

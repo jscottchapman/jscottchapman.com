@@ -1,0 +1,11 @@
+---
+import { entriesFor } from '../data/log';
+import LogList from './LogList.astro';
+
+interface Props { slug: string }
+const entries = await entriesFor(Astro.props.slug);
+---
+<section class="projectlog">
+  <h2>Project log</h2>
+  {entries.length ? <LogList entries={entries} /> : <p>No entries yet.</p>}
+</section>

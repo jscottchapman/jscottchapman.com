@@ -1,102 +1,57 @@
 ---
-// Reusable inline newsletter signup. Self-contained and safe to drop in more
-// than once per page: state is scoped to the component root (no shared ids),
-// the submit script wires up every instance via querySelectorAll + closest().
-//
-// Each placement passes a distinct `campaign` so Beehiiv shows which spot
-// converts. The form POSTs JSON { email, campaign } to our /api/subscribe
-// proxy, which talks to Beehiiv server-side (the API key never reaches the
-// browser). Copy defaults to the original skill-page wording; pass overrides
-// for contextual placements.
-import { SUBSCRIBE_ENDPOINT } from '../data/skills';
-
-interface Props {
-  campaign: string;
-  /** only the form, for a page whose own heading already makes the pitch */
-  bare?: boolean;
-  heading?: string;
-  body?: string;
-  button?: string;
-  fine?: string;
-  successHeading?: string;
-  successBody?: string;
-}
-
-const {
-  campaign,
-  bare = false,
-  heading = 'Want the next one in your inbox?',
-  body = "I build tools like this every so often. Drop your email and I'll send the occasional note. Nothing else.",
-  button = 'Keep me posted',
-  fine = 'No spam, no selling your address. Just me, occasionally.',
-  successHeading = "You're in",
-  successBody = "That's it, you're on the list. I'll be in touch when there's something worth sending.",
-} = Astro.props;
+interface Props { campaign: string; waitlist?: boolean }
+const { campaign, waitlist = false } = Astro.props;
+const label = waitlist ? 'Join the waitlist' : 'Keep me posted';
+const status = waitlist ? 'You’re on the waitlist.' : 'You’re on the list.';
 ---
-
-<div class:list={['signup', { bare }]} data-signup data-endpoint={SUBSCRIBE_ENDPOINT} data-campaign={campaign}>
-  <div class="gate">
-    {!bare && (
-      <div class="su-head framed">
-        <h2>{heading}</h2>
-        <p class="body">{body}</p>
+<div class:list={[{ 'subscribe pad': !waitlist }]} data-form data-signup={!waitlist || undefined}
+  data-waitlist={waitlist || undefined} data-campaign={campaign}>
+  <div class:list={['gate', { newsletter: !waitlist }]}>
+    {!waitlist && <h2>The occasional note, by email.</h2>}
+    <form class="signup" method="post" action="/api/subscribe" aria-label={waitlist ? 'Cohort waitlist' : 'Email newsletter'}>
+      <div class="formrow">
+        <input type="email" required autocomplete="email" name="email_address"
+          placeholder="you@example.com" aria-label="Email address" maxlength="254" />
+        <button class="solid" type="submit">{label}</button>
       </div>
-    )}
-    <div class="su-form">
-      <form novalidate>
-        <div class="field">
-          <input type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="you@email.com" aria-label="Email address" required />
-          <button class="btn primary" type="submit"><span class="gl" aria-hidden="true"><svg class="g4"><use href="#g4" /></svg></span><span class="tx">{button}</span></button>
-        </div>
-        <p class="msg error" role="alert" aria-live="assertive" hidden></p>
-        <p class="fine">{fine}</p>
-      </form>
-    </div>
+      <small>{waitlist ? 'I’ll also send you my occasional note. Unsubscribe anytime.' : 'No spam. I won’t sell your address.'}</small>
+      <p class="error" role="alert" hidden>I couldn’t save your email. Please try again.</p>
+    </form>
   </div>
-
-  <div class:list={['unlocked', { framed: !bare }]} role="status" aria-live="polite" tabindex="-1" hidden>
-    <h2>{successHeading}</h2>
-    <p class="body">{successBody}</p>
+  <div class="unlocked" role="status" tabindex="-1" hidden>
+    <h3>{status}</h3>
+    <p>{waitlist ? 'I’ll email you when the class opens.' : 'I’ll send the next note to your inbox.'}</p>
   </div>
 </div>
-
 <script>
-  // One script for every <Signup> on the page. Scope all state to each root so
-  // multiple instances never collide and each shows its own success state.
-  document.querySelectorAll<HTMLDivElement>('[data-signup]').forEach((root) => {
-    const form = root.querySelector('form') as HTMLFormElement | null;
-    const gate = root.querySelector('.gate') as HTMLElement | null;
-    const done = root.querySelector('.unlocked') as HTMLElement | null;
-    const errEl = root.querySelector('.msg.error') as HTMLElement | null;
-    const btn = root.querySelector('button[type="submit"]') as HTMLButtonElement | null;
-    const btnText = btn?.querySelector('.tx') as HTMLElement | null;
-    const endpoint = root.dataset.endpoint ?? '/api/subscribe';
-    const campaign = root.dataset.campaign ?? '';
-    const label = btnText?.textContent ?? 'Keep me posted';
-
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      if (errEl) errEl.hidden = true;
-      if (btn) btn.disabled = true;
-      if (btnText) btnText.textContent = 'Adding you…';
-
-      const email = new FormData(form).get('email_address')?.toString() ?? '';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-form]')) {
+    const form = root.querySelector('form')!;
+    const submit = form.querySelector('button')!;
+    const label = submit.textContent;
+    const error = form.querySelector<HTMLElement>('.error')!;
+    const done = root.querySelector<HTMLElement>('.unlocked')!;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      error.hidden = true;
+      submit.disabled = true;
+      submit.textContent = 'Adding you…';
       try {
-        const res = await fetch(endpoint, {
+        const email = new FormData(form).get('email_address');
+        const response = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ email, campaign }),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, campaign: root.dataset.campaign }),
         });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.ok) throw new Error('failed');
-        if (gate) gate.hidden = true;
-        if (done) { done.hidden = false; done.focus(); done.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        if (!response.ok || !(await response.json()).ok) throw new Error('Signup failed');
+        root.querySelector<HTMLElement>('.gate')!.hidden = true;
+        done.hidden = false;
+        done.focus();
       } catch {
-        if (errEl) { errEl.textContent = 'Hmm, that didn’t go through. Give it another shot?'; errEl.hidden = false; }
-        if (btn) btn.disabled = false;
-        if (btnText) btnText.textContent = label;
+        error.hidden = false;
+        submit.disabled = false;
+        submit.textContent = label;
       }
     });
-  });
+  }
 </script>

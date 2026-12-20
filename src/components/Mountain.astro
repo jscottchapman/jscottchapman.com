@@ -1,0 +1,20 @@
+---
+interface Props { interactive?: boolean }
+const { interactive } = Astro.props;
+---
+<div class="mountain">
+  <div class="art alpine" role="img" aria-label="A blue mountain dissolves into type">
+    <img src="/images/mountain.webp" alt="" width="1840" height="1220" fetchpriority="high" />
+    <canvas hidden aria-hidden="true"></canvas>
+  </div>
+  {interactive && (
+    <div class="art-controls" hidden>
+      <span>Project artwork</span>
+      <label>Slide from image to text <input type="range" min="0" max="100" value="50" /></label>
+    </div>
+  )}
+</div>
+<script>
+  import { mount } from '../scripts/mountain';
+  for (const el of document.querySelectorAll<HTMLElement>('.mountain')) mount(el);
+</script>

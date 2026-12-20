@@ -15,12 +15,12 @@ walk outward by scope:
     repo      just the project (deep recursive scan)        [default]
     up        repo + every ancestor directory up to $HOME    (surface scan)
     user      only ~/.claude global + editor configs         (surface scan)
-    all       up + user  (the full exorcism — use this when chasing a ghost
+    all       up + user  (the full exorcism – use this when chasing a ghost
               that has no source inside the repo)
 
 This script decides nothing. It surfaces candidates + the channels that could
 resurface them, labelled by scope, and the model traces and reports. Fixing a
-USER-scope source affects all projects — the report must flag that loudly.
+USER-scope source affects all projects – the report must flag that loudly.
 
 Usage:
     python3 sweep.py [ROOT] [--scope repo|up|user|all] [--name "Name" ...] [--all-text]
@@ -159,7 +159,7 @@ def scan_deep(root, names, all_text, out):
 
 # ------------------------------------------------------------- surface scan
 def scan_surface(root, label, names, out, user=False):
-    """Scan only the known auto-load surfaces at one scope level (no deep walk —
+    """Scan only the known auto-load surfaces at one scope level (no deep walk –
     we must NOT recurse a parent dir or we'd crawl every sibling repo)."""
     candidates = [os.path.join(root, f) for f in SURFACE_FILES]
     for g in SURFACE_GLOBS + (USER_GLOBS if user else []):
@@ -220,7 +220,7 @@ def main():
     print(f"root:  {root}")
     print(f"scope: {args.scope}")
     print(f"home:  {home}")
-    print(f"candidate names: {args.names or '(none — discovering from definitions)'}")
+    print(f"candidate names: {args.names or '(none – discovering from definitions)'}")
 
     scan_deep(root, args.names, args.all_text, out)
     if args.scope in ("up", "all"):
@@ -239,7 +239,7 @@ def main():
         if desc:
             print(f"    description: {desc}")
 
-    section("RE-INJECTION: HOOKS  (settings.json — the #1 ghost source)")
+    section("RE-INJECTION: HOOKS  (settings.json – the #1 ghost source)")
     print("Hook stdout is injected into context every session/turn.")
     if not out["hook"]:
         print("(none found)")
@@ -273,7 +273,7 @@ def main():
     else:
         user_hits = [m for m in out["name"] if m[0].startswith("USER")]
         if user_hits:
-            print("!!! USER-LEVEL MATCHES — these poison EVERY project. Fix first:")
+            print("!!! USER-LEVEL MATCHES – these poison EVERY project. Fix first:")
             for scope, path, ln, line in user_hits:
                 print(f"  [{scope}] {path}:{ln}: {line}")
             print("")

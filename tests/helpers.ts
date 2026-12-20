@@ -24,8 +24,8 @@ export async function pageLoadsCleanly(page: Page, path: string) {
 
 /** The primary nav links that appear on every page via Base.astro. */
 export const NAV = [
-  { href: '/work/', label: 'Work' },
-  { href: '/notes/', label: 'Notes' },
+  { href: '/log/', label: 'Log' },
   { href: '/skills/', label: 'Skills' },
-  { href: '/about/', label: 'About' },
+  { href: '/work/', label: 'Work' },
+  { href: '/contact/', label: 'Contact' },
 ];

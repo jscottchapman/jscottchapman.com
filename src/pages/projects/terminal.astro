@@ -1,0 +1,34 @@
+---
+import ProjectTitle from '../../components/ProjectTitle.astro';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Mountain from '../../components/Mountain.astro';
+import Recording from '../../components/Recording.astro';
+import ProjectLog from '../../components/ProjectLog.astro';
+import Signup from '../../components/Signup.astro';
+import { current } from '../../data/projects';
+const { name, description, status, artifact, youtubeId, slug } = current;
+const schema = {
+  '@type': 'SoftwareApplication', name,
+  operatingSystem: 'macOS', applicationCategory: 'DeveloperApplication',
+  author: { '@type': 'Person', name: 'J Scott Chapman' },
+};
+---
+<Base title={`${name} · J Scott Chapman`} {description} {schema}>
+  <div id="project-page">
+    <a class="home" href="/"><Arrow direction="back" /> Back home</a>
+    <div class="headline">
+      <h1><ProjectTitle /></h1>
+      <div class="projectcopy">
+        <p>{description}</p>
+        <span class="status">{status}</span>
+        {artifact && <a class="link" href={artifact.url}>{artifact.label} <Arrow direction="out" /></a>}
+      </div>
+    </div>
+    <div class="cover">
+      {youtubeId ? <Recording {youtubeId} title={name} /> : <Mountain interactive />}
+    </div>
+    <ProjectLog {slug} />
+    <Signup campaign={slug} />
+  </div>
+</Base>

@@ -3,7 +3,7 @@ import SkillPage from '../../layouts/SkillPage.astro';
 import skillSource from '../../data/calculus-tutor.skill.txt?raw';
 
 const description =
-  'A free Claude skill that tutors calculus one step at a time. It guides you to the answer instead of handing it over, and you reply by letter, so you never type math.';
+  'A free Claude skill that walks you through a calculus problem one step at a time. Answer by letter, without typing math.';
 
 // A study aid, not a developer tool, so the schema says EducationalApplication.
 // featureList restates what SKILL.md does, in plain lines answer engines can lift.
@@ -19,11 +19,7 @@ const featureList = [
 
 <SkillPage
   slug="calculus-tutor"
-  name="Calculus Tutor"
   description={description}
-  ogImage="/og-calculus-tutor-lattice.png"
-  standfirst="Share a calculus problem and it walks you through it one step at a time. You answer with a letter, so you never type math."
-  sourceLabel="calculus-tutor / SKILL.md"
   source={skillSource}
   download="/downloads/calculus-tutor.skill"
   downloadBlurb="Works in a Claude app, Claude in Chrome, or Claude Code. Drop it in, then open a problem and ask for help with it."
@@ -33,5 +29,4 @@ const featureList = [
   <p>I'm working my way through a calculus course, and I don't even remember pre-calculus. It wouldn't be so hard if the course materials considered their audience. Instead, the textbook seems written for people who already understand the material.</p>
   <p>So I wrote this skill to guide me through the problems and translate what the authors are trying to say. I use it with Claude in Chrome, so it reads the problem right off the page I'm studying.</p>
   <p>An unexpected delight is that after it explains something, it gives me a one-question quiz to see if I'm picking up what it's putting down. I answer with a letter, so I never have to type math.</p>
-  <p>The whole thing is right here. Read it, copy it, or download it. If it helps you through a course of your own, tell me.</p>
 </SkillPage>

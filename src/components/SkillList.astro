@@ -1,0 +1,15 @@
+---
+import Arrow from './Arrow.astro';
+import { skills, stampFor } from '../data/skills';
+const Heading = Astro.props.standalone ? 'h2' : 'h3';
+---
+{skills.filter(s => !s.draft).map(skill => (
+  <article class="skill">
+    <div class="skilltitle">
+      <Heading><a class="entry" href={`/skills/${skill.slug}/`}>{skill.name} <Arrow direction="out" /></a></Heading>
+      <span class="meta">{stampFor(skill)}</span>
+    </div>
+    <p>{skill.tagline}</p>
+    <details><summary>Why I made it</summary><p>{skill.origin}</p></details>
+  </article>
+))}

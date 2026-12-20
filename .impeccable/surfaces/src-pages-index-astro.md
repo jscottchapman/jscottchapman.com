@@ -2,19 +2,11 @@
 version: 1
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: ["src/layouts/Base.astro","src/styles/global.css","src/layouts/SkillPage.astro","src/pages/work/index.astro","src/pages/about.astro","src/pages/notes/index.astro","src/pages/skills/index.astro","src/pages/join.astro"]
+related_targets: ["src/layouts/Base.astro","src/styles/global.css","src/layouts/SkillPage.astro","src/pages/projects/terminal.astro","src/pages/work/index.astro","src/pages/about.astro","src/pages/log/index.astro","src/pages/skills/index.astro","src/pages/join.astro","src/pages/contact.astro"]
 ---
 
 ## Direction contract
 
-THESIS: The site is a Vienna Secession showroom lattice. Every skill, case, and note sits in a ruled square cell, and the newest skill gets the biggest cell. It refuses the category default: a cream blog column, a stock hero, a card grid, a newsletter band.
+Alpine was selected in the December 2026 standalone preview round. The homepage gives readers the current project and the latest dated writing first. Lead with a large two-line Archivo title, color the second line cobalt and place an original mountain illustration opposite it. A brief first-person description and one project link lead into the build. The native Mac terminal is designed around Claude Code, Codex and reviewing parallel tasks. Use the empty project log until Scott supplies an entry.
 
-OWN-WORLD: Gallery white #F4F4F1 ground, lacquer black #0F0F0F rules and fills, palladium #8C9096 hairlines, pewter #C4C7CB. Marcellus SC letterspaced capitals for display; Jost in sentence case for body. Square-pierced border strips, corner squares on frames, every control a square cell that fills solid black when active. One slow silver glint along rules is the only motion.
-
-STORY: A reader sees four free skills, tries a real lettered Calculus Tutor step, opens a skill to read, copy, or download its source, and may sign up. A client sees outcome numbers in fixed cells and writes.
-
-FIRST VIEWPORT: Lattice nav bar on top. Left frame: the name in large capitals, "Free Claude skills, built for my own work", the bio, two square-cell buttons. Right frame, equal height: Calculus Tutor with the example step, answers A to D. The other three skills begin as a row of cells at the fold.
-
-FORM: Wiener Werkstätte gridsmith showroom, lead of the bolder re-roll (round 1), not on my grounded list. Seed key 778aa424.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+Use the portrait, the four primary navigation links and one Book a call link to TimeTuna. Contact opens a dedicated message form with no newsletter signup. The project illustration resolves from pixels into characters. Let the reader control the transition on the project page. Keep the text readable with motion disabled. On mobile, stack the description, art and log. Continue with ungated Claude skills, learning, case studies, Lowell Greene’s words, background and contact.

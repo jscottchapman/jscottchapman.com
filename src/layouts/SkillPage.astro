@@ -1,176 +1,92 @@
 ---
-// The skill-page archetype, in one place. Every published skill renders through
-// this layout, so the behavior and structure live here once: the page head,
-// share row, an intro <slot>, the on-page source viewer with click-to-copy,
-// the download row, the email signup, and the SoftwareApplication schema.
-//
-// A new skill page is props + intro prose. Nothing is copied from another page,
-// so deleting any one skill page leaves this layout (and the others) intact.
 import Base from './Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Share from '../components/Share.astro';
+import Arrow from '../components/Arrow.astro';
 import Signup from '../components/Signup.astro';
-import { skills } from '../data/skills';
+import ProjectLog from '../components/ProjectLog.astro';
+import { skills, stampFor } from '../data/skills';
 
 interface Props {
-  /** url slug under /skills/<slug>/, also the default signup campaign */
   slug: string;
-  /** display name, e.g. "Magical Service Design" */
-  name: string;
-  /** meta + schema description */
   description: string;
-  title?: string;
-  ogImage?: string;
-  /** h1 text; defaults to the name with a period */
-  heading?: string;
-  standfirst?: string;
-  /** the short line on the card inside the page head's square */
-  eyebrow?: string;
-  shareTitle?: string;
-  /** source-bar label, e.g. "magical-service-design / SKILL.md" */
-  sourceLabel: string;
-  /** the raw skill text shown on the page and copied to the clipboard */
   source: string;
-  /** extra source blocks for a multi-file skill (e.g. bundled scripts), each
-   * its own labelled, click-to-copy viewer rendered below the SKILL.md block */
   extraSources?: { label: string; source: string }[];
-  /** href to the downloadable file */
   download: string;
-  downloadHeading?: string;
-  downloadLabel?: string;
-  downloadBlurb?: string;
-  /** utm_campaign for the signup; defaults to the slug */
-  signupCampaign?: string;
-  /** schema.org applicationCategory; most skills are developer tools, but a
-   * study aid (e.g. calculus-tutor) is an EducationalApplication */
+  downloadBlurb: string;
   applicationCategory?: string;
-  /** short factual feature lines for the schema's featureList */
   featureList?: string[];
 }
 
 const {
-  slug,
-  name,
-  description,
-  title = `${name} · J Scott Chapman`,
-  ogImage = '/og-skill-lattice.png',
-  heading = `${name}.`,
-  standfirst,
-  eyebrow = 'A skill, free · works in Claude',
-  shareTitle = `${name}, a free Claude skill`,
-  sourceLabel,
-  source,
-  extraSources = [],
-  download,
-  downloadHeading = 'Drop it into Claude and go.',
-  downloadLabel = 'Download the skill (.skill)',
-  downloadBlurb = 'Works in Claude Code or a Claude app. Drop it in and go.',
-  signupCampaign = slug,
-  applicationCategory = 'DeveloperApplication',
-  featureList,
+  slug, description, source, extraSources = [], download, downloadBlurb,
+  applicationCategory = 'DeveloperApplication', featureList,
 } = Astro.props;
-
-const site = 'https://jscottchapman.com';
-
-// Publish/modified dates come from src/data/skills.ts (the single source of
-// truth), not from props, so dating a skill is a one-line edit there and the
-// page never shows a stale "best before" date. datePublished/dateModified are
-// freshness signals for search + AI engines; dateModified is the one that
-// matters, so bump `updated` in skills.ts when a skill materially changes.
-const meta = skills.find((s) => s.slug === slug);
+const skill = skills.find(s => s.slug === slug && !s.draft);
+if (!skill) throw new Error(`Missing published skill: ${slug}`);
+const { name, tagline, date, updated } = skill;
+const files = [{ label: `${slug} / SKILL.md`, source }, ...extraSources];
 const schema = {
-  '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name,
-  applicationCategory,
+  name, applicationCategory, featureList,
   operatingSystem: 'Claude (Claude Code, Claude apps)',
-  description,
-  ...(featureList && { featureList }),
-  url: `${site}/skills/${slug}/`,
-  downloadUrl: `${site}${download}`,
+  url: new URL(`/skills/${slug}/`, Astro.site).href,
+  downloadUrl: new URL(download, Astro.site).href,
   isAccessibleForFree: true,
-  ...(meta && { datePublished: meta.date, dateModified: meta.updated ?? meta.date }),
+  datePublished: date,
+  dateModified: updated ?? date,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: { '@type': 'Person', name: 'J Scott Chapman', url: site },
+  author: { '@type': 'Person', name: 'J Scott Chapman', url: Astro.site!.href },
 };
 ---
-
-<Base title={title} description={description} ogImage={ogImage}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
-
-  <PageHead title={heading} deck={standfirst} aside={eyebrow}>
+<Base title={`${name} · Free Claude skill · J Scott Chapman`} {description} {schema}>
+  <header class="skill-head">
+    <a class="home" href="/skills/"><Arrow direction="back" /> All skills</a>
+    <h1>{name}</h1>
+    <div class="metadata">
+      <span>{stampFor(skill).replace('Added', 'Published')}</span>
+      <Share title={`${name}, a free Claude skill`} />
+    </div>
+    <p>{tagline}</p>
     <div class="actions">
-      <a class="btn primary pierced" href="#source"><span class="gl" aria-hidden="true"><svg class="g4"><use href="#g4" /></svg></span><span class="tx">Read the source</span></a>
-      <a class="btn" href="/skills/"><span class="tx">All skills</span></a>
+      <a href="#source" class="link major">Read the source <Arrow /></a>
+      <a class="link download" href={download} download>Download {download.endsWith('.zip') ? '(.zip)' : '(.skill)'}</a>
     </div>
-  </PageHead>
-
-  <div class="wrap article">
-    <aside class="article-aside">
-      <div class="sticky">
-        <Share title={shareTitle} />
-      </div>
-    </aside>
-    <div class="article-body prose">
-      <slot />
-    </div>
-  </div>
-
-  <!-- THE SKILL, ON THE PAGE -->
-  <section class="wrap sources" id="source" aria-label="Skill source">
-    <div class="source">
-      <div class="source-bar">
-        <span class="source-name">{sourceLabel}</span>
-        <button class="copy-btn" data-copy-btn type="button">Copy</button>
-      </div>
-      <pre data-copy-source>{source}</pre>
-    </div>
-
-    <!-- BUNDLED FILES (multi-file skills): the scripts SKILL.md tells you to
-         run, shown here too so the page never references code it doesn't show. -->
-    {extraSources.map((extra) => (
+    <p class="muted">Free. No email required. {downloadBlurb}</p>
+  </header>
+  <section id="source" class="sources" aria-label="Skill source">
+    {files.map(file => (
       <div class="source">
         <div class="source-bar">
-          <span class="source-name">{extra.label}</span>
-          <button class="copy-btn" data-copy-btn type="button">Copy</button>
+          <span class="source-name">{file.label}</span>
+          <button class="copy-btn" data-copy-btn type="button" aria-live="polite">Copy</button>
         </div>
-        <pre data-copy-source>{extra.source}</pre>
+        <pre tabindex="0" aria-label={file.label} data-copy-source>{file.source}</pre>
       </div>
     ))}
-
-    <!-- FREE DOWNLOAD -->
-    <div class="get">
-      <div class="cell get-head framed">
-        <h2>Or grab the file</h2>
-        <p>{downloadHeading}</p>
-      </div>
-      <div class="cell get-act">
-        <a class="btn primary pierced download" href={download} download><span class="gl" aria-hidden="true"><svg class="g4"><use href="#g4" /></svg></span><span class="tx">{downloadLabel}</span></a>
-        <p>{downloadBlurb}</p>
-      </div>
-    </div>
   </section>
-
-  <!-- OPTIONAL signup -->
-  <section class="wrap sec">
-    <Signup campaign={signupCampaign} />
+  <section class="listing pad">
+    <h2>Why I made it</h2>
+    <div class="prose"><slot /></div>
   </section>
-
+  <ProjectLog {slug} />
+  <Signup campaign={slug} />
   <script>
-    // Click-to-copy the on-page skill source. Scoped to data-attributes and
-    // closest(), never ids, so it works unchanged on every skill page (and would
-    // survive more than one source block on a page).
-    document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]').forEach((btn) => {
-      const source = btn.closest('.source')?.querySelector<HTMLElement>('[data-copy-source]');
-      btn.addEventListener('click', async () => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]')) {
+      const pre = button.closest('.source')!.querySelector('pre')!;
+      button.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(source?.textContent ?? '');
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+          await navigator.clipboard.writeText(pre.textContent ?? '');
+          button.textContent = 'Copied';
         } catch {
-          btn.textContent = 'Press ⌘C';
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const selection = getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          button.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Press ⌘C' : 'Press Ctrl+C';
         }
+        setTimeout(() => { button.textContent = 'Copy'; }, 2500);
       });
-    });
+    }
   </script>
 </Base>

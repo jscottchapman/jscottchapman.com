@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel } from '../data/log';
+import Arrow from './Arrow.astro';
+
+interface Props { entries: CollectionEntry<'log'>[]; standalone?: boolean }
+const { entries, standalone } = Astro.props;
+const Heading = standalone ? 'h2' : 'h3';
+---
+<div class="log-list">
+  {entries.map(({ id, data }) => (
+    <a class="logline" href={`/log/${id}/`}>
+      <time datetime={data.date.toISOString()}>{dateLabel(data.date, true)}</time>
+      <div>
+        <Heading>{data.title}</Heading>
+        <p>{data.description}</p>
+      </div>
+      <Arrow />
+    </a>
+  ))}
+</div>

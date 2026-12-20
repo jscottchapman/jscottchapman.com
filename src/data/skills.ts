@@ -1,26 +1,18 @@
-// Skills you publish and share. The /skills index reads this list.
-// Flagship skills get their own bespoke page under src/pages/skills/<slug>.astro;
-// this list just powers the index cards + shared config.
-
+// Published skills in display order. Each has its own source page.
 export interface Skill {
   slug: string;
   name: string;
   tagline: string;
-  date: string; // ISO publish date. Stamped on the skill's cell on the home
-  // and /skills pages ("Added Jun 2026"), and fed to the SoftwareApplication
-  // schema as datePublished and to the sitemap as lastmod, the freshness
-  // signals for search and AI engines. The skill page itself shows no date.
-  updated?: string; // ISO; bump when a skill changes materially. Drives
-  // dateModified (the signal engines actually weight). Defaults to `date`.
-  origin: string; // the job it was written for, drawn from the skill page's
-  // own intro. Shown under the tagline on the homepage and /skills cells.
+  date: string;
+  updated?: string;
+  origin: string;
   draft?: boolean;
 }
 
 const monthYear = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-/** The stamp on a skill's cell: "Updated Oct 2026" once it has changed, else "Added Jun 2026". */
+/** The stamp on a skill: "Updated Oct 2026" once it has changed, else "Added Jun 2026". */
 export const stampFor = (s: Skill) =>
   s.updated ? `Updated ${monthYear(s.updated)}` : `Added ${monthYear(s.date)}`;
 
@@ -62,12 +54,3 @@ export const skills: Skill[] = [
     updated: '2026-10-17',
   },
 ];
-
-// Newsletter signup. The reusable <Signup> component posts JSON { email,
-// campaign } to our own /api/subscribe serverless function, which subscribes
-// the address to the jscottchapman.com Beehiiv publication server-side (so the
-// API key is never exposed). source/campaign ride along so site signups stay
-// separable from the Ready For Ultra (Kit) audience and we can see which
-// placement drove each signup.
-export const SUBSCRIBE_ENDPOINT = '/api/subscribe';
-export const SITE_SOURCE = 'jscottchapman.com';

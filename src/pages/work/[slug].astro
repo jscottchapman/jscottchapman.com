@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Testimonial from '../../components/Testimonial.astro';
+import ProjectLog from '../../components/ProjectLog.astro';
+import { cases } from '../../data/projects';
+
+export function getStaticPaths() {
+  return cases.map(item => ({ params: { slug: item.slug }, props: item }));
+}
+type Props = typeof cases[number];
+const { name, years, status, description, slug, story } = Astro.props;
+---
+<Base title={`${name} · Case study · J Scott Chapman`} {description} schema={{ '@type': 'Article', headline: name }}>
+  <article class="reading">
+    <a class="home" href="/work/#case-studies"><Arrow direction="back" /> Case studies</a>
+    <h1>{name}</h1>
+    <div class="metadata">{years} · {status}</div>
+    <div class="prose">
+      <p>{description}</p>
+      {story.map(text => <p>{text}</p>)}
+      {slug === 'techfix' && <p class="muted">I’m still checking the figures in my draft, including +100% engagement year over year and 10 hours of admin time recovered each week.</p>}
+    </div>
+  </article>
+  {slug === 'techfix' && <Testimonial />}
+  <ProjectLog {slug} />
+</Base>

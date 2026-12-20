@@ -217,5 +217,5 @@ Only after evaluation passes. Use the tracker's conventions (see `references/tra
 
 ## Reference files
 
-- `references/trackers.md` — per-tracker CLI commands, ID formats, branch naming, and PR auto-close keywords for Linear, GitHub Issues, and Jira, plus the no-tracker fallback.
-- `references/testing.md` — detecting the test framework, conventions per framework, and enabling browser automation for end-to-end tests.
+- `references/trackers.md` – per-tracker CLI commands, ID formats, branch naming, and PR auto-close keywords for Linear, GitHub Issues, and Jira, plus the no-tracker fallback.
+- `references/testing.md` – detecting the test framework, conventions per framework, and enabling browser automation for end-to-end tests.

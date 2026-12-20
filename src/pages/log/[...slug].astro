@@ -1,0 +1,38 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Recording from '../../components/Recording.astro';
+import Share from '../../components/Share.astro';
+import Signup from '../../components/Signup.astro';
+import { entriesFor, dateLabel } from '../../data/log';
+import { projects } from '../../data/projects';
+
+export async function getStaticPaths() {
+  return (await entriesFor()).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'log'> }
+const { entry } = Astro.props;
+const { title, description, date, youtubeId } = entry.data;
+const related = projects.filter(p => entry.data.projects.includes(p.slug));
+const { Content } = await render(entry);
+const schema = {
+  '@type': 'BlogPosting', headline: title, datePublished: date.toISOString(),
+  author: { '@type': 'Person', name: 'J Scott Chapman', url: Astro.site!.href },
+  about: related.map(p => ({ '@type': 'Thing', name: p.name, url: new URL(p.href, Astro.site).href })),
+};
+---
+<Base title={`${title} · J Scott Chapman`} description={description} published={date} schema={schema}>
+  <article class="reading">
+    <a class="home" href="/log/"><Arrow direction="back" /> All entries</a>
+    <h1>{title}</h1>
+    <div class="metadata">
+      <time datetime={date.toISOString()}>{dateLabel(date)}</time>
+      {related.map(p => <a href={p.href}>{p.name}</a>)}
+      <Share title={title} />
+    </div>
+    {youtubeId && <Recording {youtubeId} {title} />}
+    <div class="prose"><Content /></div>
+  </article>
+  <Signup campaign={`log:${entry.id}`} />
+</Base>

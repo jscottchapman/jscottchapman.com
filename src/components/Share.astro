@@ -3,7 +3,7 @@ interface Props {
   title: string;
 }
 const { title } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site).href;
+const url = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 const text = encodeURIComponent(title);
 const u = encodeURIComponent(url);
 ---
@@ -11,7 +11,7 @@ const u = encodeURIComponent(url);
 <div class="share">
   <span class="share-label">Share</span>
   <button type="button" class="share-btn" data-url={url} data-title={title}>Copy link</button>
-  <a href={`https://twitter.com/intent/tweet?text=${text}&url=${u}`} target="_blank" rel="noopener noreferrer">X</a>
+  <a href={`https://x.com/intent/tweet?text=${text}&url=${u}`} target="_blank" rel="noopener noreferrer">X</a>
   <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
   <span class="share-copied" role="status" hidden>Link copied.</span>
 </div>
@@ -24,13 +24,13 @@ const u = encodeURIComponent(url);
       const url = btn.dataset.url || location.href;
       const title = btn.dataset.title || document.title;
       if (navigator.share) {
-        try { await navigator.share({ title, url }); return; } catch { /* cancelled */ }
+        try { await navigator.share({ title, url }); return; } catch { return; }
       }
       try {
         await navigator.clipboard.writeText(url);
         const note = btn.parentElement?.querySelector('.share-copied') as HTMLElement | null;
         if (note) { note.hidden = false; setTimeout(() => { note.hidden = true; }, 2000); }
-      } catch { /* ignore */ }
+      } catch { window.prompt('Copy the link', url); }
     });
   });
 </script>

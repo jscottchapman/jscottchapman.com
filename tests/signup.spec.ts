@@ -13,7 +13,7 @@ import { test, expect } from '@playwright/test';
 const SKILL_PAGE = '/skills/magical-service-design/';
 const HOME_PAGE = '/';
 
-// Component selectors — scoped to the signup root, never global ids.
+// Component selectors – scoped to the signup root, never global ids.
 const ROOT = '[data-signup]';
 const EMAIL_INPUT = `${ROOT} input[name="email_address"]`;
 const SUBMIT = `${ROOT} button[type="submit"]`;
@@ -102,4 +102,18 @@ test('signup state is scoped to its root, with no collision-prone global ids', a
   const root = page.locator(ROOT).first();
   await expect(root.locator('form')).toHaveCount(1);
   await expect(root.locator('.unlocked')).toHaveCount(1);
+});
+
+test('cohort waitlist and newsletter stay independent, including after an error', async ({ page }) => {
+  const calls = await stubSubscribe(page);
+  await page.goto('/');
+  const waitlist = page.locator('[data-waitlist]');
+  await waitlist.getByRole('textbox').fill('class@example.com');
+  await page.route('**/api/subscribe', route => route.fulfill({ status: 502 }), { times: 1 });
+  await waitlist.getByRole('button').click();
+  await expect(waitlist.getByRole('alert')).toBeVisible();
+  await waitlist.getByRole('button').click();
+  await expect(waitlist.getByRole('status')).toContainText('on the waitlist');
+  await expect(page.locator(EMAIL_INPUT)).toBeVisible();
+  expect(calls).toEqual([{ email: 'class@example.com', campaign: 'cohort-waitlist' }]);
 });

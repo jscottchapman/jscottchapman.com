@@ -1,0 +1,16 @@
+---
+const label = 'AI portrait. Show original photo';
+---
+<button type="button" class="portrait" aria-label={label} title={label}>
+  <img class="ai" src="/images/portrait.webp" alt="AI portrait of J Scott Chapman with red glasses" width="720" height="900" />
+  <img class="photo" src="/images/original.webp" alt="Original photograph of J Scott Chapman" width="720" height="960" />
+</button>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.portrait')) {
+    button.addEventListener('click', () => {
+      const real = button.classList.toggle('real');
+      button.title = real ? 'Original photo. Show AI portrait' : 'AI portrait. Show original photo';
+      button.setAttribute('aria-label', button.title);
+    });
+  }
+</script>
