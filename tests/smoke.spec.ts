@@ -90,6 +90,18 @@ test('Google Analytics tag is present sitewide', async ({ page }) => {
   await expect(gaScript).toHaveAttribute('src', /G-8XPSMSKQG8/);
 });
 
+test('the Alpine favicon has a fresh URL and a working fallback', async ({ page }) => {
+  await page.goto('/');
+  const svg = page.locator('link[rel="icon"][type="image/svg+xml"]');
+  await expect(svg).toHaveAttribute('href', '/favicon.svg?v=alpine');
+  const icon = await page.request.get(await svg.getAttribute('href') as string);
+  expect(icon.ok()).toBeTruthy();
+  expect(await icon.text()).toContain('#1749dd');
+  const fallback = await page.request.get('/favicon.ico');
+  expect(fallback.ok()).toBeTruthy();
+  expect((await fallback.body()).readUInt16LE(2)).toBe(1);
+});
+
 test('every page carries canonical and OG metadata', async ({ page }) => {
   await page.goto('/work/');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
