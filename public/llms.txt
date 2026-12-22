@@ -34,7 +34,7 @@ Free Claude skills (Claude Code or a Claude app), no email required. Each page s
 ## Notable Work
 - [MCP server for Music Unincorporated](https://jscottchapman.com/projects/music-unincorporated-mcp/) (published). Musicians can check sales by track and draft releases in Claude. [Setup guide](https://www.musicunincorporated.com/help#connect-an-ai-app-guide).
 - [Name My Offer](https://jscottchapman.com/projects/name-my-offer/) (in progress). I’m building a Do It True tool to help people in the trades name an offer and draft an ad.
-- [TechFix SMS](https://jscottchapman.com/work/techfix/) (2025). Personalized study links for students. Outcome figures remain unconfirmed.
+- [TechFix SMS](https://jscottchapman.com/work/techfix/) (2025). The system automatically sent a daily study link based on each student’s weakest subject. Over three months, 74% of students who received personalized texts had at least one session on the learning platform, compared with 34% of students in the control group.
 - [Morphose](https://jscottchapman.com/work/morphose/) (2019 to 2022). I was the sole developer of a HIPAA-compliant physical therapy platform with 850+ interactive 3D exercise animations.
 
 ## Contact

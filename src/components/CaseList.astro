@@ -9,11 +9,6 @@ import { cases } from '../data/projects';
       <span class="meta">{item.years}</span>
     </div>
     <p>{item.description}</p>
-    {item.slug === 'techfix' && (
-      <details>
-        <summary>Figures I’m still checking</summary>
-        <p>I haven’t confirmed these figures yet. The draft reports +100% engagement year over year and 10 hours of admin time recovered each week.</p>
-      </details>
-    )}
+    {item.result && <p>{item.result}</p>}
   </article>
 ))}

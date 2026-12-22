@@ -42,7 +42,7 @@ Always use J Scott Chapman. Write in first person, with short plain sentences. N
 
 ## Evidence on Hand
 
-- TechFix SMS, 2025. The draft reports +100% engagement year over year and 10 hours recovered per week. Both numbers are unconfirmed. Keep that qualification visible wherever the numbers appear. Scott may replace this case later.
+- TechFix SMS, 2025. Over three months, 74% of students who received personalized texts had at least one session on the learning platform, compared with 34% of students in the control group. Source is the September 17, 2025 Mixpanel screenshot in Scott’s “Engagement Updates” email, with the control group confirmed by Scott on December 22, 2026. Keep this as a comparison between groups. Omit estimates of administrative time saved.
 - Morphose, 2019 to 2022. Sole developer of a HIPAA-compliant physical therapy platform with 850+ interactive 3D exercise animations.
 - Current work includes the published MCP server for Music Unincorporated and Name My Offer at Do It True, which is in progress. Link the server to the [setup guide](https://www.musicunincorporated.com/help#connect-an-ai-app-guide) and Name My Offer to the tool itself. Keep project descriptions factual and leave stories, outcomes and log entries to Scott.
 - Lowell Greene of TechFix / ATG supplied the testimonial in `src/components/Testimonial.astro`. Keep the wording and attribution intact.

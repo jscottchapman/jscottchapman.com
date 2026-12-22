@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return cases.map(item => ({ params: { slug: item.slug }, props: item }));
 }
 type Props = typeof cases[number];
-const { name, years, status, description, slug, story } = Astro.props;
+const { name, years, status, description, slug, story, brief, result } = Astro.props;
 ---
 <Base title={`${name} · Case study · J Scott Chapman`} {description} schema={{ '@type': 'Article', headline: name }}>
   <article class="reading">
@@ -17,9 +17,10 @@ const { name, years, status, description, slug, story } = Astro.props;
     <h1>{name}</h1>
     <div class="metadata">{years} · {status}</div>
     <div class="prose">
+      {brief && <p>{brief}</p>}
       <p>{description}</p>
       {story.map(text => <p>{text}</p>)}
-      {slug === 'techfix' && <p class="muted">I’m still checking the figures in my draft, including +100% engagement year over year and 10 hours of admin time recovered each week.</p>}
+      {result && <p>{result}</p>}
     </div>
   </article>
   {slug === 'techfix' && <Testimonial />}

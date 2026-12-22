@@ -75,6 +75,16 @@ test('current work links to project pages and stays separate from completed case
   }
 });
 
+test('TechFix reports the same three-month session comparison on each surface', async ({ page }) => {
+  const result = 'Over three months, 74% of students who received personalized texts had at least one session on the learning platform, compared with 34% of students in the control group.';
+  for (const path of ['/', '/work/', '/work/techfix/']) {
+    await page.goto(path);
+    await expect(page.getByText(result, { exact: true })).toBeVisible();
+  }
+  const summary = await page.request.get('/llms.txt');
+  expect(await summary.text()).toContain(result);
+});
+
 test('primary nav reaches every section from the homepage', async ({ page }) => {
   for (const { href, label } of NAV) {
     await page.goto('/');

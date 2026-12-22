@@ -46,11 +46,11 @@ export const cases = [
     slug: 'techfix',
     name: 'TechFix SMS',
     years: '2025',
-    description: 'I built a way to send students a study link each morning based on where they needed help.',
+    description: 'I built a system that identified each student’s weakest subject, selected relevant training material and sent them a personalized study link every morning.',
+    brief: "The brief from the customer was a single sentence: \"What if we texted students reminders to study?\" That was all of it.",
+    result: 'Over three months, 74% of students who received personalized texts had at least one session on the learning platform, compared with 34% of students in the control group.',
     story: [
-      "The brief from the customer was a single sentence: \"What if we texted students reminders to study?\" That was all of it.",
-      "So I asked. Turned out nobody could say which subjects the students were actually struggling with. The outreach was generic. The admin team was hand-curating lists in spreadsheets. Nothing scaled, and nothing said whether any of it was working.",
-      "I built a platform that identified each student's weakest area from their performance data, sent them a personalized link every morning, and gave admins a dashboard to see what was actually moving. The dashboard mattered as much as the texts. Without it, nobody would have known.",
+      "The entire process ran automatically. I also built a dashboard so the admin team could track student activity.",
     ],
   },
   {
