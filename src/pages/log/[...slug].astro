@@ -6,6 +6,8 @@ import Recording from '../../components/Recording.astro';
 import Share from '../../components/Share.astro';
 import Signup from '../../components/Signup.astro';
 import { entriesFor, dateLabel } from '../../data/log';
+import { servicesForEntry } from '../../data/related';
+import ServiceLinks from '../../components/ServiceLinks.astro';
 import { projects } from '../../data/projects';
 
 export async function getStaticPaths() {
@@ -15,11 +17,15 @@ interface Props { entry: CollectionEntry<'log'> }
 const { entry } = Astro.props;
 const { title, description, date, youtubeId } = entry.data;
 const related = projects.filter(p => entry.data.projects.includes(p.slug));
+const offers = servicesForEntry(entry.data);
 const { Content } = await render(entry);
 const schema = {
   '@type': 'BlogPosting', headline: title, datePublished: date.toISOString(),
   author: { '@type': 'Person', name: 'J Scott Chapman', url: Astro.site!.href },
-  about: related.map(p => ({ '@type': 'Thing', name: p.name, url: new URL(p.href, Astro.site).href })),
+  about: [
+    ...related.map(p => ({ '@type': 'Thing', name: p.name, url: new URL(p.href, Astro.site).href })),
+    ...offers.map(s => ({ '@type': 'Service', name: s.name, url: new URL('/' + s.slug + '/', Astro.site).href })),
+  ],
 };
 ---
 <Base title={`${title} · J Scott Chapman`} description={description} published={date} schema={schema}>
@@ -33,6 +39,17 @@ const schema = {
     </div>
     {youtubeId && <Recording {youtubeId} {title} />}
     <div class="prose"><Content /></div>
+    {(offers.length > 0 || entry.data.services === undefined) && (
+      <aside class="related-offers" aria-label="Services">
+        {offers.length ? (
+          <><h2>Related services</h2><ServiceLinks pages={offers} /></>
+        ) : <a class="link" href="/services/">Explore my services <Arrow /></a>}
+      </aside>
+    )}
   </article>
   <Signup campaign={`log:${entry.id}`} />
 </Base>
+<style>
+  .related-offers:not(:empty) { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+  .related-offers h2 { font-size: 1.4rem; }
+</style>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
+import BuyerQuestions from '../components/BuyerQuestions.astro';
+import LogList from '../components/LogList.astro';
+import Panel from '../components/Panel.astro';
+import { questions } from '../data/questions';
+import { entriesFor } from '../data/log';
+import { services } from '../data/services';
+
+const entries = await entriesFor();
+const description = 'I build AI products, connect software to ChatGPT and Claude, and help teams use Codex and Claude Code in their own projects.';
+const schema = {
+  '@type': 'CollectionPage',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: services.map(({ slug, name }, i) => ({
+      '@type': 'ListItem', position: i + 1, name, url: new URL('/' + slug + '/', Astro.site).href,
+    })),
+  },
+};
+---
+<Base title="AI consulting and workshops · J Scott Chapman" {description} {schema}>
+  <div class="directory listing">
+    <header class="page-head">
+      <h1>Work with me</h1>
+      <p>I’m J Scott Chapman, an AI product consultant in Missoula, Montana.</p>
+      <p>My first consulting engagement has a fixed scope and a fixed price.</p>
+      <a class="link" href="#questions">Choosing a service <Arrow /></a>
+      <a class="link" href="/about/">How I work <Arrow /></a>
+    </header>
+    <div>
+      {services.map(({ name, slug, description, specialties }) => (
+        <section class="offer">
+          <h2><a href={'/' + slug + '/'}>{name} <Arrow /></a></h2>
+          <p>{description}</p>
+          <ServiceLinks pages={specialties} />
+        </section>
+      ))}
+    </div>
+  </div>
+  <BuyerQuestions questions={questions.services} />
+  {entries.length > 0 && (
+    <Panel title="From the log" id="writing">
+      <a slot="lead" class="link" href="/log/">All entries <Arrow /></a>
+      <LogList entries={entries.slice(0, 3)} />
+    </Panel>
+  )}
+</Base>
+<style>
+  .directory { padding-block: clamp(2.5rem, 5vw, 5rem); }
+  .page-head { padding: 0; }
+  .page-head p { font-size: 1.25rem; max-width: 34ch; }
+  .page-head .link { margin-top: 1.4rem; }
+  .page-head .link + .link { margin-top: .7rem; }
+  a[slot="lead"] { margin-top: 1rem; }
+  .offer { position: relative; padding: 1.65rem 0; }
+  .offer:first-child { padding-top: 0; }
+  .offer + .offer { border-top: 1px solid var(--line); }
+  .offer:last-child { padding-bottom: 0; }
+  .offer h2 { font-size: clamp(1.55rem, 2.25vw, 2rem); }
+  .offer h2 a { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+  .offer h2 a::after { content: ''; position: absolute; inset: 0; }
+  .offer :global(.service-links) { position: relative; width: fit-content; }
+  .offer p { margin-top: .45rem; color: var(--dim); max-width: 60ch; }
+  .offer h2 :global(.arrow) { font-size: 1.55rem; color: var(--accent); }
+  .offer h2 a:hover :global(.arrow) { transform: translateX(.2em); }
+  @media (max-width: 950px) {
+    .page-head p { max-width: 54ch; }
+    .offer:first-child { padding-top: 1.65rem; border-top: 1px solid var(--line); }
+  }
+</style>

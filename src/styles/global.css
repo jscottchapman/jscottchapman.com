@@ -661,6 +661,15 @@ footer span:first-child {
 }
 .mast {
   padding: 2.05rem 0;
+  gap: clamp(1rem, 2.6vw, 2.4rem);
+}
+.mast nav {
+  margin-left: auto;
+  gap: clamp(1rem, 2.6vw, 2.4rem);
+}
+.mast .hire {
+  font-size: 1.115rem;
+  white-space: nowrap;
 }
 .portrait {
   width: 3.35rem;
@@ -780,16 +789,14 @@ footer span:first-child {
     gap: 1.2rem;
   }
 }
+@media (max-width: 950px) {
+  .mast, .mast nav { gap: 1rem; }
+  .mast nav, .mast .hire { font-size: 1.04rem; }
+  .hire { padding-left: 1rem; }
+}
 @media (max-width: 850px) {
   .mast {
     padding: 1.5rem 0;
-  }
-  nav {
-    gap: 1.2rem;
-    font-size: 1.04rem;
-  }
-  .hire {
-    padding-left: 1.1rem;
   }
   .focus {
     margin-top: 2rem;
@@ -803,13 +810,14 @@ footer span:first-child {
   }
 
 }
-@media (max-width: 740px) {
+@media (max-width: 810px) {
   .mast {
     flex-wrap: wrap;
     gap: 1rem;
     padding: 1.35rem 0 0;
   }
   .mast nav {
+    order: 1;
     width: 100%;
     justify-content: space-between;
     gap: 0;
@@ -823,6 +831,10 @@ footer span:first-child {
     height: 2.9rem;
     width: 2.9rem;
   }
+  .hire { padding-left: 0; }
+  .hire:before { display: none; }
+}
+@media (max-width: 740px) {
   .focus {
     display: flex;
     flex-direction: column;
@@ -862,14 +874,14 @@ footer span:first-child {
   .headline {
     margin: 1.8rem 0 0;
   }
-  .hire {
-    padding-left: 0.65rem;
-  }
 }
-@media (max-width: 370px) {
-  nav {
-    font-size: 0.93rem;
-  }
+@media (max-width: 380px) {
+  .mast { column-gap: .5rem; }
+  .mast .hire, .mast nav { font-size: .93rem; }
+  .mast .hire .arrow { display: none; }
+  .mast .name { font-size: 1.08rem; }
+  .mast .name span { font-size: .86rem; }
+  .mast .brand { gap: .55rem; }
 }
 
 /* Reading, project and source pages */

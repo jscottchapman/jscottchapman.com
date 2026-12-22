@@ -8,13 +8,13 @@ Web. Astro on Vercel. The site is prerendered except for the Beehiiv subscriptio
 
 ## Users
 
-Builders who use Claude usually arrive at a specific skill through LinkedIn or search. They need to read the real source, copy it, download it and see what I use it for. Small business owners want to see the person, the work and evidence of what happened. Give them one clear “Book a call” link to [TimeTuna](https://timetuna.com/j-scott-chapman-2026).
+Product teams, developers and workshop organizers may use ChatGPT, Codex, Claude or a mix. Many builders arrive at a specific Claude skill through LinkedIn or search. They need to read the real source, copy it, download it and see what I use it for. Small business owners want to see the person, the work and evidence of what happened. Give them one clear “Book a call” link to [TimeTuna](https://timetuna.com/j-scott-chapman-2026).
 
 ## Product Purpose
 
 I’m an AI product consultant in Missoula, Montana. I build software end to end, stay close to the people using it and find out whether it worked. I publish what I learn while I build.
 
-My first consulting engagement has a fixed scope and a fixed price. Teams and meetup organizers can invite me to lead a workshop on building a first Claude skill. A cohort class covers skills, harnesses and software factories. The writing may become a book later. Coaching stays separate under Do It True.
+My first consulting engagement has a fixed scope and a fixed price. Teams and meetup organizers can invite me to teach a hands-on workshop on reusable AI skills or coding agents. A cohort class covers skills, harnesses and software factories. The writing may become a book later. Coaching stays separate under Do It True.
 
 ## Writing and authorship
 
@@ -24,10 +24,14 @@ Publish only when Scott supplies the final text and asks to publish it. A log fi
 
 ## Operating Context
 
-- The homepage starts with the current project, followed by the newest entries, free skills, ways to learn, current work, case studies, proof, newsletter and contact.
+- The homepage starts with the current project, followed by the newest entries, services, free skills, ways to learn, current work, case studies, proof, newsletter and contact.
+- The Services link opens `/services/`. `src/data/services.ts` groups four services by the work a customer needs. Link to the four from the homepage. Each focused page links to its parent and has a distinct example or exercise. Keep the existing top-level URLs. Keep dates current when the service copy changes. Consulting goes to TimeTuna and workshop invitations go to Contact.
+- Describe the tools used in each example accurately. Codex writes and Claude reviews in the Do It True factory. Scott controls the merge. The Music Unincorporated example is a Claude connection. The published skill downloads are for Claude. Verify support for other clients before advertising it for a specific download or integration.
 - My current project is a native Mac terminal for coding agents including Claude Code and Codex, with access from other devices. Moving images into a terminal quickly was the starting point. The app has no public download or source link yet. Treat the proposed workflows as design goals until a build establishes what works.
 - `src/data/projects.ts` lists the featured build, current work, published skills and completed client projects. The directory at `/projects/` links to their canonical pages. Set the current project's optional `artifact` to a real label and URL when available. Set `youtubeId` for a screen recording.
 - Every update starts as Markdown in `src/content/log/`. Add a unique filename, title, description and ISO date. Optional `projects` is an array of slugs from the directory. Entries appear newest first on the log, on each matching project and, for recent entries, the homepage. The optional `youtubeId` embeds a recording. Old notes redirect to the log.
+- The optional `services` array on a log entry accepts service slugs from `src/data/services.ts`. If omitted, project tags supply links to the services that feature those projects. An explicit list replaces the inferred links. An empty list suppresses them. Only published entries appear on matching service pages. The directory shows the latest three entries.
+- Keep the visible buyer questions in `src/data/questions.ts` in sync with the offers. The invoice example on the ChatGPT page renders three fictional scenarios from `src/examples/overdue-invoices.mjs`. Its downloadable MCP tool was checked in memory with the TypeScript SDK. It has no live ChatGPT connection or production account data.
 - Publish here before sharing to LinkedIn, X, YouTube and a weekly Beehiiv email. Sharing and email distribution remain editorial steps.
 - Skills live at `/skills/<slug>/`. Keep entries in `src/data/skills.ts` newest first, with real dates, taglines and origins. The shared layout shows each file and a download before any ask. Rebuild multi-file archives with `node brand-assets/skill-bundle.mjs --force` when sources change.
 - Contact opens `/contact/`. Private messages go only to `scott@ravenviewservices.com`. Use the visitor’s address for replies. Keep this form separate from Beehiiv and the TimeTuna booking link.

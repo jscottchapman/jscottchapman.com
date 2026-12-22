@@ -11,12 +11,14 @@ import Proof from '../components/Proof.astro';
 import LogList from '../components/LogList.astro';
 import Signup from '../components/Signup.astro';
 import { contactEmail, contactLinks } from '../data/contact';
+import { services } from '../data/services';
 import { current } from '../data/projects';
 import { entriesFor } from '../data/log';
 
 const entries = await entriesFor();
 const schema = {
   '@type': 'Person',
+  '@id': new URL('#scott', Astro.site).href,
   name: 'J Scott Chapman',
   jobTitle: 'AI Product Consultant',
   url: Astro.site!.href,
@@ -41,14 +43,23 @@ const schema = {
     </div>
     <LogList entries={entries.slice(0, 3)} />
   </section>
-  <Panel title="Free Claude skills" id="skills">
-    <p slot="lead">I made these for my own work. You can read, copy or download the source without giving me your email.</p>
+  <Panel title="Work with me" id="services">
+    <div slot="lead" class="services-intro">
+      <p>At Do It True, I’ve set up Codex to write code and Claude to review it. I decide what ships.</p>
+      <a class="link" href="/services/">All services <Arrow /></a>
+    </div>
+    <div class="offers">
+      {services.map(({ name, slug }) => <h3><a href={'/' + slug + '/'}>{name} <Arrow /></a></h3>)}
+    </div>
+  </Panel>
+  <Panel title="Free skills" id="skills">
+    <p slot="lead">I made these for my own work in Claude. You can read, copy or download the source without giving me your email.</p>
     <SkillList />
   </Panel>
   <Panel title="Learn with me" id="learn">
     <article id="workshop">
-      <h3>Build your first Claude skill</h3>
-      <p>I can run a workshop for your team or meetup. We’ll pick a task you do often and build a skill for it together.</p>
+      <h3>Bring a task to a workshop</h3>
+      <p>We can turn a recurring task into a skill for ChatGPT or Claude, or work through a bug together in Codex or Claude Code.</p>
       <a class="link" href="/contact/?topic=workshop">Invite me to lead a workshop <Arrow /></a>
     </article>
     <article id="cohort">
@@ -76,3 +87,11 @@ const schema = {
     <p class="muted">I take on a few engagements at a time. My first engagement has a fixed scope and a fixed price.</p>
   </section>
 </Base>
+<style>
+  .services-intro .link { margin-top: 1rem; }
+  .offers h3 + h3 { border-top: 1px solid var(--line); }
+  .offers a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding-block: 1.1rem; }
+  .offers h3:first-child a { padding-top: 0; }
+  .offers h3:last-child a { padding-bottom: 0; }
+  .offers :global(.arrow) { color: var(--accent); width: 1em; height: 1em; }
+</style>

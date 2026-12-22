@@ -1,11 +1,32 @@
 ---
 import { entriesFor } from '../data/log';
+import { servicesForProject } from '../data/related';
+import ServiceLinks from './ServiceLinks.astro';
 import LogList from './LogList.astro';
 
 interface Props { slug: string }
 const entries = await entriesFor(Astro.props.slug);
+const related = servicesForProject(Astro.props.slug);
 ---
 <section class="projectlog">
-  <h2>Project log</h2>
-  {entries.length ? <LogList entries={entries} /> : <p>No entries yet.</p>}
+  <div>
+    <h2>Project log</h2>
+    {!entries.length && <p class="muted">No entries yet.</p>}
+  </div>
+  <div>
+    {entries.length > 0 && <LogList entries={entries} />}
+    {related.length > 0 && (
+      <aside>
+        <h3>Related services</h3>
+        <ServiceLinks pages={related} />
+      </aside>
+    )}
+  </div>
 </section>
+<style>
+  .muted { margin-top: .75rem; }
+  .projectlog > div { min-width: 0; }
+  :global(.log-list) + aside { margin-top: 2rem; }
+  aside h3 { font-size: 1.35rem; }
+  aside :global(.service-links) { display: grid; gap: .3rem; }
+</style>

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { contactEmail, contactLinks } from '../data/contact';
 
-const description = 'Have a project in mind or a question about a Claude skill? Send me a message.';
+const description = 'Tell me about your product, your team’s coding workflow or a workshop you’d like me to lead.';
 const schema = {
   '@type': 'ContactPage',
   mainEntity: { '@type': 'Person', name: 'J Scott Chapman', email: contactEmail },
@@ -68,9 +68,9 @@ const schema = {
   let submissionId: string | undefined;
 
   if (new URLSearchParams(location.search).get('topic') === 'workshop') {
-    subject.value ||= 'Claude skill workshop';
+    subject.value ||= 'AI workshop invitation';
     document.querySelector<HTMLElement>('.correspondence header p')!.textContent =
-      'Tell me about your group and what you’d like to learn.';
+      'Tell me who’s coming, which AI tools you use and one task you’d like to try together.';
   }
 
   // Leave the standard mailto form usable offline, without JS, or without a key.

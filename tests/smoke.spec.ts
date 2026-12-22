@@ -7,6 +7,17 @@ import { pageLoadsCleanly, NAV } from './helpers';
 
 const PAGES = [
   { path: '/', heading: /A terminal for\s+coding agents/i },
+  { path: '/services/', heading: /^Work with me$/ },
+  { path: '/ai-assisted-software-development/', heading: /^AI-assisted software development consulting$/ },
+  { path: '/ai-integrations/', heading: /^ChatGPT and Claude integrations$/ },
+  { path: '/ai-workshops/', heading: /^AI skills and coding agent workshops$/ },
+  { path: '/codex-consulting/', heading: /^OpenAI Codex consulting$/ },
+  { path: '/chatgpt-integration/', heading: /^ChatGPT integration development$/ },
+  { path: '/codex-workshop/', heading: /^OpenAI Codex workshop$/ },
+  { path: '/claude-code-consulting/', heading: /^Claude Code consulting$/ },
+  { path: '/mcp-server-development/', heading: /^MCP server development$/ },
+  { path: '/ai-product-development/', heading: /^AI product development$/ },
+  { path: '/claude-code-workshop/', heading: /^Claude Code workshop$/ },
   { path: '/work/', heading: /Selected work/i },
   { path: '/log/', heading: /^Log$/i },
   { path: '/log/why-this-site-has-notes-now/', heading: /This site has notes now/ },
@@ -77,13 +88,67 @@ test('current work links to project pages and stays separate from completed case
 
 test('TechFix reports the same three-month session comparison on each surface', async ({ page }) => {
   const result = 'Over three months, 74% of students who received personalized texts had at least one session on the learning platform, compared with 34% of students in the control group.';
-  for (const path of ['/', '/work/', '/work/techfix/']) {
+  for (const path of ['/', '/work/', '/work/techfix/', '/ai-product-development/']) {
     await page.goto(path);
     await expect(page.getByText(result, { exact: true })).toBeVisible();
   }
   const summary = await page.request.get('/llms.txt');
   expect(await summary.text()).toContain(result);
 });
+
+const offers = [
+  { path: '/ai-assisted-software-development/', example: '/skills/ticket-driven-dev-harness/' },
+  { path: '/codex-consulting/', parent: '/ai-assisted-software-development/', example: '/projects/terminal/' },
+  { path: '/claude-code-consulting/', parent: '/ai-assisted-software-development/', example: '/skills/ticket-driven-dev-harness/' },
+  { path: '/ai-integrations/', example: '/projects/music-unincorporated-mcp/' },
+  { path: '/chatgpt-integration/', parent: '/ai-integrations/', example: '/examples/invoice-tool.txt' },
+  { path: '/mcp-server-development/', parent: '/ai-integrations/', example: '/projects/music-unincorporated-mcp/' },
+  { path: '/ai-product-development/', example: '/work/techfix/' },
+  { path: '/ai-workshops/', example: '/skills/research-prompt/', workshop: true },
+  { path: '/codex-workshop/', parent: '/ai-workshops/', example: '/skills/ticket-driven-dev-harness/', workshop: true },
+  { path: '/claude-code-workshop/', parent: '/ai-workshops/', example: '/skills/research-prompt/', workshop: true },
+];
+
+test('homepage and service directory group offers by task', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#services h3')).toHaveCount(4);
+  await expect(page.locator('#services')).toContainText('Codex to write code and Claude to review it');
+  for (const { path, parent } of offers) {
+    if (!parent) await expect(page.locator('#services a[href="' + path + '"]')).toBeVisible();
+  }
+  await page.getByRole('link', { name: 'All services' }).click();
+  await expect(page).toHaveURL(/\/services\/$/);
+  const list = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!).mainEntity;
+  expect(list.itemListElement.map((item: { url: string }) => new URL(item.url).pathname))
+    .toEqual(offers.filter(offer => !offer.parent).map(offer => offer.path));
+  const summary = await (await page.request.get('/llms.txt')).text();
+  for (const { path } of offers) {
+    await expect(page.locator('main a[href="' + path + '"]')).toBeVisible();
+    expect(summary).toContain('https://jscottchapman.com' + path);
+  }
+});
+
+for (const { path, example, workshop, parent } of offers) {
+  test(path + ' links to relevant work and the right next step', async ({ page }) => {
+    await page.goto('/services/');
+    await page.locator('main a[href="' + path + '"]').click();
+    await expect(page).toHaveURL(new RegExp(path + '$'));
+    await expect(page.locator('nav [aria-current]')).toHaveText('Services');
+    const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(schema.mainEntity).toMatchObject({
+      '@type': 'Service', name: await page.locator('h1').innerText(),
+      url: 'https://jscottchapman.com' + path, provider: { '@type': 'Person', name: 'J Scott Chapman' },
+    });
+    const next = workshop ? '/contact/?topic=workshop' : 'https://timetuna.com/j-scott-chapman-2026';
+    await expect(page.locator('main .major')).toHaveAttribute('href', next);
+    await expect(page.locator('#examples a[href="' + example + '"]')).toBeVisible();
+    const back = parent ?? '/services/';
+    expect(schema.isPartOf.url).toBe('https://jscottchapman.com' + back);
+    await page.locator('main .home').click();
+    await expect(page).toHaveURL(new RegExp(back + '$'));
+    await expect(page.locator('main a[href="' + path + '"]')).toBeVisible();
+  });
+}
 
 test('primary nav reaches every section from the homepage', async ({ page }) => {
   for (const { href, label } of NAV) {

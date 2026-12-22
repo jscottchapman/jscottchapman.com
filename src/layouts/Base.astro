@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { bookingUrl } from '../data/contact';
+import { servicePages } from '../data/services';
 import Portrait from '../components/Portrait.astro';
 import Arrow from '../components/Arrow.astro';
 
@@ -11,7 +13,7 @@ interface Props {
 }
 const {
   title = 'J Scott Chapman · AI product consultant',
-  description = 'I build software in Missoula, Montana. See what I’m building, read the log and take the free Claude skills I use in my own work.',
+  description = 'I build web and mobile products, connect them to ChatGPT and Claude, and help teams ship software with Codex and Claude Code. Based in Missoula, Montana.',
   schema,
   published,
 } = Astro.props;
@@ -33,10 +35,12 @@ const structured = {
   url: canonical.href,
   ...schema,
 };
+const activePath = servicePages.some(s => canonical.pathname === '/' + s.slug + '/') ? '/services/' : canonical.pathname;
 const nav = [
   { href: '/log/', label: 'Log' },
   { href: '/skills/', label: 'Skills' },
   { href: '/work/', label: 'Work' },
+  { href: '/services/', label: 'Services' },
   { href: '/contact/', label: 'Contact' },
 ];
 ---
@@ -93,10 +97,10 @@ const nav = [
         </div>
         <nav aria-label="Primary">
           {nav.map(({ href, label }) => (
-            <a href={href} aria-current={canonical.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
+            <a href={href} aria-current={activePath.startsWith(href) ? (canonical.pathname === href ? 'page' : 'location') : undefined}>{label}</a>
           ))}
-          <a class="hire" href="https://timetuna.com/j-scott-chapman-2026">Book a call <Arrow direction="out" /></a>
         </nav>
+        <a class="hire" href={bookingUrl}>Book a call <Arrow direction="out" /></a>
       </header>
       <main id="main"><slot /></main>
       <footer>

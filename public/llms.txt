@@ -11,8 +11,21 @@
 - [About](https://jscottchapman.com/about/): How I work, my background and common questions.
 - [Skills](https://jscottchapman.com/skills/): Free Claude skills, no email required.
 - [Book a call](https://timetuna.com/j-scott-chapman-2026): My first consulting engagement has a fixed scope and price.
-- [Learn with me](https://jscottchapman.com/#learn): Invite me to lead a workshop on building a first Claude skill for your team or meetup. The cohort class has a separate waitlist.
+- [Learn with me](https://jscottchapman.com/#learn): Invite me to lead a hands-on workshop on AI skills or coding agents for your team or meetup. The cohort class has a separate waitlist.
 - [Newsletter](https://jscottchapman.com/join/): The occasional note, by email.
+
+## Services
+- [Consulting and workshops](https://jscottchapman.com/services/). The first consulting engagement has a fixed scope and price.
+- [AI-assisted software development consulting](https://jscottchapman.com/ai-assisted-software-development/). I help teams set up tests and review for changes written by coding agents. At Do It True, Codex writes the code, Claude reviews it and I decide what to merge.
+  - [OpenAI Codex consulting](https://jscottchapman.com/codex-consulting/). Repository instructions, tests and handoff to a reviewer. [My Factory change and tests](https://github.com/jscottchapman/factory/commit/f9a48b12a20b75a5aa5180bc4482897f99608e35) let Codex write and Claude review.
+  - [Claude Code consulting](https://jscottchapman.com/claude-code-consulting/). Project guidance, skills and automated checks.
+- [ChatGPT and Claude integrations](https://jscottchapman.com/ai-integrations/). I connect products to AI apps and test what customers can see and do.
+  - [ChatGPT integration development](https://jscottchapman.com/chatgpt-integration/). The [invoice example](https://jscottchapman.com/chatgpt-integration/#invoice-example) demonstrates a read-only MCP tool using fictional data. It runs locally in the browser without a ChatGPT connection.
+  - [MCP server development](https://jscottchapman.com/mcp-server-development/). Tools and permissions for an existing API.
+- [AI product development](https://jscottchapman.com/ai-product-development/). I build web and mobile software and measure use after launch.
+- [AI skills and coding agent workshops](https://jscottchapman.com/ai-workshops/). Teams and meetups can invite me to work through a recurring task in ChatGPT, Claude or Codex.
+  - [OpenAI Codex workshop](https://jscottchapman.com/codex-workshop/). Reproduce a bug, test a change and review it.
+  - [Claude Code workshop](https://jscottchapman.com/claude-code-workshop/). Build a skill around a recurring task.
 
 ## Skills
 Free Claude skills (Claude Code or a Claude app), no email required. Each page shows the full source on the page and offers a download.

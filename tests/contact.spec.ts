@@ -7,7 +7,7 @@ test('a workshop invitation opens an editable inquiry and leaves the cohort wait
   await expect(page.locator('#cohort [data-waitlist]')).toHaveCount(1);
   await page.getByRole('link', { name: 'Invite me to lead a workshop' }).click();
   await expect(page).toHaveURL(/\/contact\/\?topic=workshop$/);
-  await expect(page.getByLabel('Subject')).toHaveValue('Claude skill workshop');
+  await expect(page.getByLabel('Subject')).toHaveValue('AI workshop invitation');
   await expect(page.getByLabel('Subject')).toBeEditable();
   await expect(page.getByLabel('Message', { exact: true })).toHaveValue('');
   await expect(page.getByRole('button', { name: 'Send message' })).toBeVisible();

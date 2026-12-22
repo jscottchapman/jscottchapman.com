@@ -142,12 +142,12 @@ Use the display size for the featured project. Use headline for reading, skill a
 Center the container. Listings pair a 32% introduction with a flexible column across a 5% gap. Reading pages center a narrower column and cap prose at 66ch.
 
 - At 950px and below, stack listing introductions, project logs and newsletter forms. The homepage log stacks at 850px.
-- At 740px and below, put navigation on its own ruled line. Stack project copy above the artwork and keep the two-line project title.
+- At 810px and below, put navigation on its own ruled line. At 740px and below, stack project copy above the artwork and keep the two-line project title.
 - At 650px and below, move dates above titles and reduce source padding to 1rem. At 380px and below, put the email field above its button.
 
 ## Elevation & Depth
 
-**The Flat Surface Rule.** Separate rows with space and a single thin rule. Use a change in background for a quotation or source file. Keep surfaces free of shadows.
+**The Flat Surface Rule.** Separate rows with space and a single thin rule. Use a change in background for a quotation, a source file or an interactive example. Keep surfaces free of shadows.
 
 ## Shapes
 
@@ -155,7 +155,8 @@ The masthead portrait is circular. The larger biography portrait keeps a rectang
 
 ## Components
 
-- **Masthead.** Show the AI portrait first in both the masthead and biography. The button switches to the original photo and back. Keep the accessible label in sync. Underline the current section in blue. A short vertical rule separates Book a call from the four navigation links.
+- **Masthead.** Show the AI portrait first in both the masthead and biography. The button switches to the original photo and back. Keep the accessible label in sync. Underline the current section in blue. A short vertical rule separates Book a call from the five navigation links. At 810px and below, keep booking beside the portrait and put the five links below. The Services link stays active on each service page.
+- **Services.** Keep the four main offers in open rows on the homepage and the Services page. Use smaller blue links beneath an offer for tool-specific pages. Give each focused page a link back to the broader service. Show buyer questions and answers in full, with links to the examples and questions above the booking action. Place related services beside the project log and below a published entry’s text.
 - **Actions.** Fill the primary link and submit button with the accent. Hover changes the fill to ink and the text to the page background. Underline prose links at rest. Give keyboard focus a 3px accent outline with a 5px offset.
 - **Project artwork.** Start with the mountain image. On devices with hover, the canvas reveals more characters on pointer entry. Reduced motion disables this transition. The project page uses a labeled slider for direct control. The artwork illustrates the project and does not depict its interface.
 - **Log.** Link the date, title, description and arrow as one row. Underline the title on hover.

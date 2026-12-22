@@ -1,3 +1,4 @@
+export const bookingUrl = 'https://timetuna.com/j-scott-chapman-2026';
 export const contactEmail = 'scott@ravenviewservices.com';
 
 export const contactLinks = [

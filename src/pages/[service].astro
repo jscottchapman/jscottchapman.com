@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Panel from '../components/Panel.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
+import InvoiceExample from '../components/InvoiceExample.astro';
+import BuyerQuestions from '../components/BuyerQuestions.astro';
+import LogList from '../components/LogList.astro';
+import { questions } from '../data/questions';
+import { entriesFor } from '../data/log';
+import { servicesForEntry } from '../data/related';
+import { servicePages } from '../data/services';
+import { cases, currentWork, projects } from '../data/projects';
+import { bookingUrl } from '../data/contact';
+
+export function getStaticPaths() {
+  return servicePages.map(service => ({ params: { service: service.slug }, props: service }));
+}
+type Props = typeof servicePages[number];
+const { slug, name, description, question, approach, examples, sources = [], start, action, workshop, parent, specialties } = Astro.props;
+const back = parent ?? { name: 'All services', slug: 'services' };
+const destination = workshop ? '/contact/?topic=workshop' : bookingUrl;
+const invoices = slug === 'chatgpt-integration';
+const writing = (await entriesFor()).filter(entry => servicesForEntry(entry.data).some(s => s.slug === slug));
+const schema = {
+  dateModified: Astro.props.updated,
+  relatedLink: writing.length ? writing.map(entry => new URL('/log/' + entry.id + '/', Astro.site).href) : undefined,
+  isPartOf: { '@type': 'WebPage', name: back.name, url: new URL('/' + back.slug + '/', Astro.site).href },
+  mainEntity: {
+    '@type': 'Service',
+    name, serviceType: name, description,
+    url: new URL('/' + slug + '/', Astro.site).href,
+    provider: { '@type': 'Person', '@id': new URL('#scott', Astro.site).href, name: 'J Scott Chapman', url: Astro.site!.href },
+  },
+};
+const work = examples.map(({ project, text }) => {
+  const item = projects.find(p => p.slug === project);
+  if (!item) throw new Error('Unknown service example ' + project);
+  const result = cases.find(c => c.slug === project)?.result;
+  const active = currentWork.find(p => p.slug === project);
+  const label = active ? item.name + ' for ' + active.organization : item.name;
+  return { ...item, name: label, text, result };
+});
+---
+<Base title={name + ' · J Scott Chapman'} {description} {schema}>
+  <article>
+    <header class="skill-head">
+      <a class="home" href={'/' + back.slug + '/'}><Arrow direction="back" /> {back.name}</a>
+      <h1>{name}</h1>
+      <p>{description}</p>
+      <div class="jump">
+        <a href={invoices ? '#invoice-example' : '#examples'}>{invoices ? 'Try the invoice demo' : 'See the work'}</a>
+        <a href="#questions">Common questions</a>
+      </div>
+      <div class="actions">
+        <a class="link major" href={destination}>
+          {action} <Arrow direction={workshop ? 'right' : 'out'} />
+        </a>
+        {!workshop && <span class="muted">My first engagement has a fixed scope and a fixed price.</span>}
+      </div>
+    </header>
+    <Panel title={question}>
+      {specialties.length > 0 && <div slot="lead"><ServiceLinks pages={specialties} /></div>}
+      <div class="prose">{approach.map(step => <p>{step}</p>)}</div>
+    </Panel>
+    <Panel title={invoices ? 'Try the lookup' : 'See the work'} id="examples">
+      {invoices && <InvoiceExample />}
+      {[...sources, ...work].map(example => (
+        <article>
+          <div class="skilltitle">
+            <h3><a href={example.href}>{example.name} <Arrow direction={example.href.startsWith('https:') ? 'out' : 'right'} /></a></h3>
+          </div>
+          <p>{example.text}</p>
+          {'result' in example && example.result && <p>{example.result}</p>}
+        </article>
+      ))}
+    </Panel>
+    <BuyerQuestions questions={questions[slug]} />
+    {writing.length > 0 && (
+      <Panel title="From the log" id="related-writing">
+        <LogList entries={writing} />
+      </Panel>
+    )}
+    <Panel title={workshop ? 'Invite me' : 'Where to start'}>
+      <div class="prose"><p>{start}</p></div>
+      <a class="link" href={destination}>
+        {workshop ? 'Tell me about your group' : 'Choose a time to talk'} <Arrow direction={workshop ? 'right' : 'out'} />
+      </a>
+    </Panel>
+  </article>
+</Base>
+<style>
+  .actions .muted { margin: 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1rem; }
+  .jump a { color: var(--accent); font-weight: 600; font-size: 1.05rem; text-decoration: underline; }
+  .skill-head h1 { max-width: 23ch; }
+  .skill-head .home { max-width: 100%; }
+  :global(.sectionlead .service-links) { display: grid; margin-top: 1.5rem; }
+</style>

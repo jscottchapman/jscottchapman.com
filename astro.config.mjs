@@ -3,17 +3,18 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import { servicePages } from './src/data/services';
 import { skills } from './src/data/skills';
 
 // Pages are prerendered. The contact and subscription APIs run on Vercel
 // so that the Resend and Beehiiv keys stay on the server.
 
-// Stamp each skill page's sitemap entry with a lastmod from skills.ts (the same
-// date the page's schema uses), so search engines get a real freshness signal
-// instead of no lastmod at all. Keyed by URL; non-skill pages pass through.
-const skillLastmod = Object.fromEntries(
-  skills.map((s) => [`https://jscottchapman.com/skills/${s.slug}/`, new Date(s.updated ?? s.date)]),
-);
+// Use editorial dates for the pages with dated source data.
+const lastModified = Object.fromEntries([
+  ...skills.map(s => [`/skills/${s.slug}/`, s.updated ?? s.date]),
+  ...servicePages.map(s => [`/${s.slug}/`, s.updated]),
+  ['/services/', servicePages.map(s => s.updated).sort().at(-1)],
+]);
 
 export default defineConfig({
   site: 'https://jscottchapman.com',
@@ -30,8 +31,8 @@ export default defineConfig({
     sitemap({
       filter: url => !new URL(url).pathname.startsWith('/notes/'),
       serialize(item) {
-        const lastmod = skillLastmod[item.url];
-        if (lastmod) item.lastmod = lastmod.toISOString();
+        const lastmod = lastModified[new URL(item.url).pathname];
+        if (lastmod) item.lastmod = new Date(lastmod).toISOString();
         return item;
       },
     }),

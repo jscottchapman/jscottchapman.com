@@ -1,0 +1,18 @@
+---
+import Panel from './Panel.astro';
+
+interface Props { questions: { q: string; a: string }[] }
+const { questions } = Astro.props;
+---
+<Panel title="Common questions" id="questions">
+  {questions.map(({ q, a }) => (
+    <article>
+      <h3>{q}</h3>
+      <p>{a}</p>
+    </article>
+  ))}
+</Panel>
+<style>
+  article h3 { font-size: clamp(1.3rem, 1.85vw, 1.55rem); line-height: 1.23; }
+  article p { text-wrap: pretty; }
+</style>
