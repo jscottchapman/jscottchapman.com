@@ -127,7 +127,7 @@ Large, closely spaced headings give the work room to stand out. Fine rules separ
 
 ## Colors
 
-**Primary.** The accent carries actions, log dates, focus rings and the second line of the current project title. Cobalt becomes pale blue in dark mode.
+**Primary.** The accent carries actions, log dates, focus rings and the second line of the homepage and terminal titles. Cobalt becomes pale blue in dark mode.
 
 **Neutrals.** Use ink on the page background, dim for supporting text and line for dividers. Soft is the tint behind code and quotations. Paper is the text color on accent fills, including selections.
 
@@ -135,7 +135,7 @@ Large, closely spaced headings give the work room to stand out. Fine rules separ
 
 ## Typography
 
-Use the display size for the featured project. Use headline for reading, skill and directory pages, section for groups and title for individual entries. Balance headings and let long skill names wrap. Source Sans Pro semibold marks actions. Set dates with tabular numerals and file contents in monospace.
+Use the display size for the homepage title. Use headline for reading, skill and directory pages, section for groups and title for individual entries. Balance headings and let long skill names wrap. Source Sans Pro semibold marks actions. Set dates with tabular numerals and file contents in monospace.
 
 ## Layout
 
@@ -156,7 +156,7 @@ The masthead portrait is circular. The larger biography portrait keeps a rectang
 ## Components
 
 - **Masthead.** Show the AI portrait first in both the masthead and biography. The button switches to the original photo and back. Keep the accessible label in sync. Underline the current section in blue. A short vertical rule separates Book a call from the five navigation links. At 810px and below, keep booking beside the portrait and put the five links below. The Services link stays active on each service page.
-- **Services.** Keep the four main offers in open rows on the homepage and the Services page. Use smaller blue links beneath an offer for tool-specific pages. Give each focused page a link back to the broader service. Show buyer questions and answers in full, with links to the examples and questions above the booking action. Place related services beside the project log and below a published entry’s text.
+- **Services.** Keep the five main offers in open rows on the homepage and the Services page. Use smaller blue links beneath an offer for tool-specific pages. Give each focused page a link back to the broader service. Show buyer questions and answers in full, with links to the examples and questions above the booking action. Place related services beside the project log and below a published entry’s text.
 - **Actions.** Fill the primary link and submit button with the accent. Hover changes the fill to ink and the text to the page background. Underline prose links at rest. Give keyboard focus a 3px accent outline with a 5px offset.
 - **Project artwork.** Start with the mountain image. On devices with hover, the canvas reveals more characters on pointer entry. Reduced motion disables this transition. The project page uses a labeled slider for direct control. The artwork illustrates the project and does not depict its interface.
 - **Log.** Link the date, title, description and arrow as one row. Underline the title on hover.

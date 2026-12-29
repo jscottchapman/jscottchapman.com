@@ -17,7 +17,7 @@ export function getStaticPaths() {
   return servicePages.map(service => ({ params: { service: service.slug }, props: service }));
 }
 type Props = typeof servicePages[number];
-const { slug, name, description, question, approach, examples, sources = [], start, action, workshop, parent, specialties } = Astro.props;
+const { slug, name, description, question, approach, examples, sources = [], start, action, terms, workshop, parent, specialties } = Astro.props;
 const back = parent ?? { name: 'All services', slug: 'services' };
 const destination = workshop ? '/contact/?topic=workshop' : bookingUrl;
 const invoices = slug === 'chatgpt-integration';
@@ -56,7 +56,7 @@ const work = examples.map(({ project, text }) => {
         <a class="link major" href={destination}>
           {action} <Arrow direction={workshop ? 'right' : 'out'} />
         </a>
-        {!workshop && <span class="muted">My first engagement has a fixed scope and a fixed price.</span>}
+        {!workshop && <span class="muted">{terms ?? 'My first engagement has a fixed scope and a fixed price.'}</span>}
       </div>
     </header>
     <Panel title={question}>

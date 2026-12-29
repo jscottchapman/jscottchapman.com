@@ -6,8 +6,9 @@ import { pageLoadsCleanly, NAV } from './helpers';
 // add or change a page should extend this file rather than replace it.
 
 const PAGES = [
-  { path: '/', heading: /A terminal for\s+coding agents/i },
+  { path: '/', heading: /I help founders build\s+app businesses/ },
   { path: '/services/', heading: /^Work with me$/ },
+  { path: '/startup-coaching/', heading: /^Strategy coaching for startups and app businesses$/ },
   { path: '/ai-assisted-software-development/', heading: /^AI-assisted software development consulting$/ },
   { path: '/ai-integrations/', heading: /^ChatGPT and Claude integrations$/ },
   { path: '/ai-workshops/', heading: /^AI skills and coding agent workshops$/ },
@@ -68,8 +69,8 @@ test('current work links to project pages and stays separate from completed case
     await page.goto(path);
     const work = page.locator('#work');
     await expect(work.getByRole('heading', { name: 'Current work' })).toBeVisible();
-    await expect(work.locator('h3')).toHaveText(['MCP server', 'Name My Offer']);
-    await expect(work.locator('.meta')).toHaveText(['Music Unincorporated', 'Do It True']);
+    await expect(work.locator('h3')).toHaveText(['MCP server', 'Name My Offer', 'A terminal for coding agents']);
+    await expect(work.locator('.meta')).toHaveText(['Music Unincorporated', 'Do It True', 'In design']);
     await expect(page.locator('#case-studies h3')).toHaveText(['TechFix SMS', 'Morphose']);
     await expect(work.getByRole('link', { name: 'MCP server' })).toHaveAttribute('href', '/projects/music-unincorporated-mcp/');
     await expect(work.getByRole('link', { name: 'Name My Offer' })).toHaveAttribute('href', '/projects/name-my-offer/');
@@ -97,6 +98,7 @@ test('TechFix reports the same three-month session comparison on each surface', 
 });
 
 const offers = [
+  { path: '/startup-coaching/', example: '/work/techfix/' },
   { path: '/ai-assisted-software-development/', example: '/skills/ticket-driven-dev-harness/' },
   { path: '/codex-consulting/', parent: '/ai-assisted-software-development/', example: '/projects/terminal/' },
   { path: '/claude-code-consulting/', parent: '/ai-assisted-software-development/', example: '/skills/ticket-driven-dev-harness/' },
@@ -111,7 +113,7 @@ const offers = [
 
 test('homepage and service directory group offers by task', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#services h3')).toHaveCount(4);
+  await expect(page.locator('#services h3')).toHaveCount(5);
   await expect(page.locator('#services')).toContainText('Codex to write code and Claude to review it');
   for (const { path, parent } of offers) {
     if (!parent) await expect(page.locator('#services a[href="' + path + '"]')).toBeVisible();
@@ -184,9 +186,14 @@ test('every page carries canonical and OG metadata', async ({ page }) => {
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
 });
 
-test('the home feature opens the project and the artwork responds', async ({ page }) => {
+test('the homepage leads with coaching and the terminal artwork responds', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'View project' }).click();
+  await expect(page.locator('.focus')).not.toContainText('terminal');
+  await page.getByRole('link', { name: 'Get strategy coaching' }).click();
+  await expect(page).toHaveURL(/\/startup-coaching\/$/);
+  await expect(page.locator('.actions')).toContainText('the price before you start');
+  await page.goto('/');
+  await page.locator('#work').getByRole('link', { name: 'A terminal for coding agents' }).click();
   await expect(page).toHaveURL(/\/projects\/terminal\/$/);
   await expect(page.locator('.status')).toHaveText('In design');
   await expect(page.locator('.projectlog .logline')).toHaveCount(0);

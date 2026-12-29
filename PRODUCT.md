@@ -14,7 +14,7 @@ Product teams, developers and workshop organizers may use ChatGPT, Codex, Claude
 
 I’m an AI product consultant in Missoula, Montana. I build software end to end, stay close to the people using it and find out whether it worked. I publish what I learn while I build.
 
-My first consulting engagement has a fixed scope and a fixed price. Teams and meetup organizers can invite me to teach a hands-on workshop on reusable AI skills or coding agents. A cohort class covers skills, harnesses and software factories. The writing may become a book later. Coaching stays separate under Do It True.
+My first consulting engagement has a fixed scope and a fixed price. Teams and meetup organizers can invite me to teach a hands-on workshop on reusable AI skills or coding agents. A cohort class covers skills, harnesses and software factories. The writing may become a book later. One-on-one strategy coaching at `/startup-coaching/` is for founders of startups and businesses built around apps.
 
 ## Writing and authorship
 
@@ -24,8 +24,8 @@ Publish only when Scott supplies the final text and asks to publish it. A log fi
 
 ## Operating Context
 
-- The homepage starts with the current project, followed by the newest entries, services, free skills, ways to learn, current work, case studies, proof, newsletter and contact.
-- The Services link opens `/services/`. `src/data/services.ts` groups four services by the work a customer needs. Link to the four from the homepage. Each focused page links to its parent and has a distinct example or exercise. Keep the existing top-level URLs. Keep dates current when the service copy changes. Consulting goes to TimeTuna and workshop invitations go to Contact.
+- The homepage starts with what I do and links to strategy coaching and services, followed by the newest entries, services, free skills, ways to learn, current work (including the terminal), case studies, proof, newsletter and contact.
+- The Services link opens `/services/`. `src/data/services.ts` groups five services by the work a customer needs. Link to the five from the homepage. Do not publish a coaching price or package until Scott sets it. Each focused page links to its parent and has a distinct example or exercise. Keep the existing top-level URLs. Keep dates current when the service copy changes. Consulting goes to TimeTuna and workshop invitations go to Contact.
 - Describe the tools used in each example accurately. Codex writes and Claude reviews in the Do It True factory. Scott controls the merge. The Music Unincorporated example is a Claude connection. The published skill downloads are for Claude. Verify support for other clients before advertising it for a specific download or integration.
 - My current project is a native Mac terminal for coding agents including Claude Code and Codex, with access from other devices. Moving images into a terminal quickly was the starting point. The app has no public download or source link yet. Treat the proposed workflows as design goals until a build establishes what works.
 - `src/data/projects.ts` lists the featured build, current work, published skills and completed client projects. The directory at `/projects/` links to their canonical pages. Set the current project's optional `artifact` to a real label and URL when available. Set `youtubeId` for a screen recording.
