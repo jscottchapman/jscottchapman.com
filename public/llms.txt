@@ -2,7 +2,7 @@
 > AI product consultant. Builds software end-to-end, stays close to the people using it, and finds out whether it actually worked.
 
 ## Site
-- [Homepage](https://jscottchapman.com/): What I’m building now, my latest log entries, free skills, case studies and contact details.
+- [Homepage](https://jscottchapman.com/): What I do, my latest log entries, services, current work, free skills, case studies and contact details.
 - [Projects](https://jscottchapman.com/projects/): Current builds, skills and completed client work with their project logs.
 - [A terminal for coding agents](https://jscottchapman.com/projects/terminal/): I’m designing a native Mac terminal for Claude Code and Codex with access from other devices. The project is in design.
 - [Log](https://jscottchapman.com/log/): Dated updates on what I build and learn.
@@ -16,6 +16,7 @@
 
 ## Services
 - [Consulting and workshops](https://jscottchapman.com/services/). The first consulting engagement has a fixed scope and price.
+- [Strategy coaching for startups and app businesses](https://jscottchapman.com/startup-coaching/). One-on-one coaching for founders on customers, pricing and what to build next.
 - [AI-assisted software development consulting](https://jscottchapman.com/ai-assisted-software-development/). I help teams set up tests and review for changes written by coding agents. At Do It True, Codex writes the code, Claude reviews it and I decide what to merge.
   - [OpenAI Codex consulting](https://jscottchapman.com/codex-consulting/). Repository instructions, tests and handoff to a reviewer. [My Factory change and tests](https://github.com/jscottchapman/factory/commit/f9a48b12a20b75a5aa5180bc4482897f99608e35) let Codex write and Claude review.
   - [Claude Code consulting](https://jscottchapman.com/claude-code-consulting/). Project guidance, skills and automated checks.

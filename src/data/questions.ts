@@ -2,8 +2,8 @@
 export const questions = {
   services: [
     {
-      q: 'Do I need a consultant, a developer or a workshop?',
-      a: 'If your developers need help reviewing AI changes, I work with them in their repository. If a customer needs a new feature, I build it. If a group wants to practice a task together, I teach a workshop.',
+      q: 'Do I need a consultant, a coach, a developer or a workshop?',
+      a: 'If your developers need help reviewing AI changes, I work with them in their repository. If a customer needs a new feature, I build it. If a group wants to practice a task together, I teach a workshop. If you’re a founder deciding what to build or charge, I coach you one on one.',
     },
     {
       q: 'Can we start with the tools we already use?',
@@ -12,6 +12,24 @@ export const questions = {
     {
       q: 'How much does a first project cost?',
       a: 'I quote a fixed price once we agree on the first piece of work and how you’ll check it. One ticket, a customer question or a short screen recording is enough to start that conversation.',
+    },
+  ],
+  'startup-coaching': [
+    {
+      q: 'Do I need a finished app before we start?',
+      a: 'No. If you have an idea, we can work out who to talk to and what to ask before you pay for any code. If you have customers, we start with what they use and what they pay for.',
+    },
+    {
+      q: 'How is coaching different from hiring you to build the app?',
+      a: 'In coaching, you make the decisions and do the work between calls. If you want me to design or build something, we agree on that as a separate project with its own scope and price.',
+    },
+    {
+      q: 'What if I’m not technical?',
+      a: 'Bring the quote or plan your developer gave you. I’ll explain it in plain English and help you work out what to ask before you agree to it.',
+    },
+    {
+      q: 'What can we work on in a call?',
+      a: 'Pricing, finding your first customers, choosing what to build next, deciding when to hire and deciding whether a feature needs AI. We take one decision at a time.',
     },
   ],
   'ai-assisted-software-development': [
