@@ -16,11 +16,11 @@ export const questions = {
   ],
   'startup-coaching': [
     {
-      q: 'Do I need a finished app before we start?',
+      q: 'Do I need finished software before we start?',
       a: 'No. If you have an idea, we can work out who to talk to and what to ask before you pay for any code. If you have customers, we start with what they use and what they pay for.',
     },
     {
-      q: 'How is coaching different from hiring you to build the app?',
+      q: 'How is coaching different from hiring you to build the software?',
       a: 'In coaching, you make the decisions and do the work between calls. If you want me to design or build something, we agree on that as a separate project with its own scope and price.',
     },
     {

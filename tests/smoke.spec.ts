@@ -6,9 +6,9 @@ import { pageLoadsCleanly, NAV } from './helpers';
 // add or change a page should extend this file rather than replace it.
 
 const PAGES = [
-  { path: '/', heading: /I help founders build\s+app businesses/ },
+  { path: '/', heading: /I help founders build\s+software businesses/ },
   { path: '/services/', heading: /^Work with me$/ },
-  { path: '/startup-coaching/', heading: /^Strategy coaching for startups and app businesses$/ },
+  { path: '/startup-coaching/', heading: /^Strategy coaching for startups and software businesses$/ },
   { path: '/ai-assisted-software-development/', heading: /^AI-assisted software development consulting$/ },
   { path: '/ai-integrations/', heading: /^ChatGPT and Claude integrations$/ },
   { path: '/ai-workshops/', heading: /^AI skills and coding agent workshops$/ },
