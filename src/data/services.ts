@@ -26,13 +26,13 @@ interface Service extends Offer {
 export const services: Service[] = [
   {
     slug: 'startup-coaching',
-    name: 'Strategy coaching for startups and app businesses',
-    description: 'I coach founders one on one. We work out who will pay for your app, what to build next and what to leave out.',
+    name: 'Strategy coaching for startups and software businesses',
+    description: 'I coach founders one on one. We work out who will pay for your software, what to build next and what to leave out.',
     updated: '2026-12-29',
     question: 'Which decision are you stuck on?',
     approach: [
       'Bring the decision you keep putting off. It might be what to charge, which customer to build for first or whether to keep a feature few people use. I’ll ask what you know and what you’re guessing.',
-      'We pick the guess that would cost you the most if it’s wrong and look for a cheap way to check it. You might call five customers, put a price on a page or ship a version of the app that does one thing.',
+      'We pick the guess that would cost you the most if it’s wrong and look for a cheap way to check it. You might call five customers, put a price on a page or ship a version of the software that does one thing.',
       'Each call ends with one thing for you to do before the next one. We start the next call with what you found out and decide what to change.',
     ],
     examples: [
