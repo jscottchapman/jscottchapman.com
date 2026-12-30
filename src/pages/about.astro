@@ -53,9 +53,22 @@ const schema = {
   </section>
   <Panel title="How I got here">
     <div class="prose">
-      <p>I ran fire protection crews at a nuclear plant in South Carolina. A small mistake could have serious consequences. When we got it right, most people never knew.</p>
-      <p>I taught myself to code on nights and weekends. I shipped my first production app in 2015 and founded Ravenview Services in 2016. I wanted to talk directly to the people I was building for.</p>
-      <p>From 2019 to 2022 I built Morphose, a HIPAA-compliant physical therapy platform. Later I built AI systems on Amazon Bedrock and earned four AWS AI/ML certifications in 2025.</p>
+      <p>I used to run fire protection crews at a nuclear plant in South Carolina. I got bored. I wanted work that made me think and gave me more to be curious about, so I went to a code school.</p>
+      <p>I shipped my first production app in 2015 and started Ravenview Services in 2016, because I wanted to talk directly to the people I was building for. From 2019 to 2022 I built Morphose, a physical therapy platform.</p>
+      <p>Now I build software with AI, and I teach business owners in Missoula to use it in their own work.</p>
+    </div>
+  </Panel>
+  <Panel title="Outside of work">
+    <div class="prose"><p>I hunt, run ultramarathons and live with a Karelian bear dog named Mikko.</p></div>
+    <div class="outside">
+      <figure>
+        <img class="hunting" src="/images/outside-hunting.webp" alt="J Scott Chapman kneeling behind a weathered stump and aiming a scoped rifle across a forested valley in fall" width="1000" height="1334" loading="lazy" />
+        <figcaption>Out with the rifle in October 2026.</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/outside-mikko.webp" alt="Mikko, a black and white Karelian bear dog, sitting above a forested valley with snowy mountains behind" width="1200" height="900" loading="lazy" />
+        <figcaption>Mikko near Twin Lakes, outside Anaconda, Montana.</figcaption>
+      </figure>
     </div>
   </Panel>
   <Panel title="Questions I get">
@@ -65,3 +78,11 @@ const schema = {
   </Panel>
   <Signup campaign="about" />
 </Base>
+<style>
+  .outside { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .outside img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% 60%; border-radius: 6px; }
+  .outside figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .outside figure:last-child:nth-child(odd) img { aspect-ratio: 3 / 2; object-position: 50% 100%; }
+  .outside .hunting { object-position: 50% 68%; }
+  .outside figcaption { margin-top: .5rem; font-size: .95rem; }
+</style>
