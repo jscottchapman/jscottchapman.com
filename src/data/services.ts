@@ -54,7 +54,7 @@ export const services: Service[] = [
     approach: [
       'Show me a change that took longer to review than it took to write. I’ll walk through it with the people who wrote and reviewed it. Where did the reviewer have to guess what the code was supposed to do?',
       'We take one ticket through your repository. We agree on the behavior, write a test that fails without the change and give the coding agent a clear stopping point. I set up the checks that run on every pull request.',
-      'At Do It True, I’ve set up Codex to write the code and Claude to review it. I decide what gets merged. We’ll choose who does each job on your team and try the process on a second ticket.',
+      'I’ve set up Codex to write the code and Claude to review it. I decide what gets merged. We’ll choose who does each job on your team and try the process on a second ticket.',
     ],
     examples: [
       { project: 'ticket-driven-dev-harness', text: 'I wrote this Claude skill to get a decision on scope before the agent starts coding. You can read the instructions and see how it checks the result against the ticket.' },
@@ -76,7 +76,7 @@ export const services: Service[] = [
         approach: [
           'I start with a task a new engineer could do with a little help. I watch where Codex gets stuck. It might use the wrong package manager or run the fast tests and miss the one that matters.',
           'I put the setup commands, test instructions and boundaries for the change in AGENTS.md. We start a fresh session with a second ticket to see which instructions still need work.',
-          'Then we inspect the diff, the tests Codex ran and anything it couldn’t verify. At Do It True I use Claude for a second review. On your team I’ll fit that step into the way you already approve code.',
+          'Then we inspect the diff, the tests Codex ran and anything it couldn’t verify. I use Claude for a second review. On your team I’ll fit that step into the way you already approve code.',
         ],
         examples: [
           { project: 'terminal', text: 'I’m designing a Mac terminal for Codex and Claude Code. One problem I’m working on is how to show an agent a screenshot of a bug while I’m still in the terminal.' },
@@ -176,7 +176,7 @@ export const services: Service[] = [
       'I put the first version in front of the people doing the work, watch them use it and fix what gets in their way. After launch we check the measure we picked.',
     ],
     examples: [
-      { project: 'name-my-offer', text: 'I’m building a tool for Do It True that helps people in the trades describe a job, choose a name for the offer and see how it reads in an ad.' },
+      { project: 'name-my-offer', text: 'I’m building a tool that helps people in the trades describe a job, choose a name for the offer and see how it reads in an ad.' },
       { project: 'morphose', text: 'I was the only developer of this physical therapy platform. Therapists could assign exercises from a library of 850+ interactive 3D exercise animations and track patient progress.' },
       { project: 'techfix', text: 'For TechFix, I built a system that sent each student a daily study link based on their weakest subject.' },
     ],

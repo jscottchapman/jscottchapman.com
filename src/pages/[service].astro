@@ -38,7 +38,7 @@ const work = examples.map(({ project, text }) => {
   if (!item) throw new Error('Unknown service example ' + project);
   const result = cases.find(c => c.slug === project)?.result;
   const active = currentWork.find(p => p.slug === project);
-  const label = active ? item.name + ' for ' + active.organization : item.name;
+  const label = active?.organization ? item.name + ' for ' + active.organization : item.name;
   return { ...item, name: label, text, result };
 });
 ---

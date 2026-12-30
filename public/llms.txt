@@ -17,7 +17,7 @@
 ## Services
 - [Consulting and workshops](https://jscottchapman.com/services/). The first consulting engagement has a fixed scope and price.
 - [Strategy coaching for startups and software businesses](https://jscottchapman.com/startup-coaching/). One-on-one coaching for founders on customers, pricing and what to build next.
-- [AI-assisted software development consulting](https://jscottchapman.com/ai-assisted-software-development/). I help teams set up tests and review for changes written by coding agents. At Do It True, Codex writes the code, Claude reviews it and I decide what to merge.
+- [AI-assisted software development consulting](https://jscottchapman.com/ai-assisted-software-development/). I help teams set up tests and review for changes written by coding agents. I’ve set up Codex to write the code and Claude to review it. I decide what to merge.
   - [OpenAI Codex consulting](https://jscottchapman.com/codex-consulting/). Repository instructions, tests and handoff to a reviewer. [My Factory change and tests](https://github.com/jscottchapman/factory/commit/f9a48b12a20b75a5aa5180bc4482897f99608e35) let Codex write and Claude review.
   - [Claude Code consulting](https://jscottchapman.com/claude-code-consulting/). Project guidance, skills and automated checks.
 - [ChatGPT and Claude integrations](https://jscottchapman.com/ai-integrations/). I connect products to AI apps and test what customers can see and do.
@@ -47,7 +47,7 @@ Free Claude skills (Claude Code or a Claude app), no email required. Each page s
 
 ## Notable Work
 - [MCP server for Music Unincorporated](https://jscottchapman.com/projects/music-unincorporated-mcp/) (published). Musicians can check sales by track and draft releases in Claude. [Setup guide](https://www.musicunincorporated.com/help#connect-an-ai-app-guide).
-- [Name My Offer](https://jscottchapman.com/projects/name-my-offer/) (in progress). I’m building a Do It True tool to help people in the trades name an offer and draft an ad.
+- [Name My Offer](https://jscottchapman.com/projects/name-my-offer/) (in progress). I’m building a tool to help people in the trades name an offer and draft an ad.
 - [TechFix SMS](https://jscottchapman.com/work/techfix/) (2025). The system automatically sent a daily study link based on each student’s weakest subject. Over three months, 74% of students who received personalized texts had at least one session on the learning platform, compared with 34% of students in the control group.
 - [Morphose](https://jscottchapman.com/work/morphose/) (2019 to 2022). I was the sole developer of a HIPAA-compliant physical therapy platform with 850+ interactive 3D exercise animations.
 

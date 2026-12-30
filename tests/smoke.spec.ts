@@ -70,7 +70,7 @@ test('current work links to project pages and stays separate from completed case
     const work = page.locator('#work');
     await expect(work.getByRole('heading', { name: 'Current work' })).toBeVisible();
     await expect(work.locator('h3')).toHaveText(['MCP server', 'Name My Offer', 'A terminal for coding agents']);
-    await expect(work.locator('.meta')).toHaveText(['Music Unincorporated', 'Do It True', 'In design']);
+    await expect(work.locator('.meta')).toHaveText(['Music Unincorporated', 'In progress', 'In design']);
     await expect(page.locator('#case-studies h3')).toHaveText(['TechFix SMS', 'Morphose']);
     await expect(work.getByRole('link', { name: 'MCP server' })).toHaveAttribute('href', '/projects/music-unincorporated-mcp/');
     await expect(work.getByRole('link', { name: 'Name My Offer' })).toHaveAttribute('href', '/projects/name-my-offer/');
