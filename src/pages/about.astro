@@ -62,8 +62,16 @@ const schema = {
     <div class="prose"><p>I hunt, run ultramarathons and live with a Karelian bear dog named Mikko.</p></div>
     <div class="outside">
       <figure>
+        <img src="/images/outside-running.webp" alt="J Scott Chapman climbing a rocky mountain trail with trekking poles during a race, with purple wildflowers beside the path" width="1400" height="933" loading="lazy" />
+        <figcaption>Climbing at the Crazy Mountain 100 in July 2026. Photo by Howie Stern.</figcaption>
+      </figure>
+      <figure>
+        <img class="ridge" src="/images/outside-ridge.webp" alt="Black and white photo of J Scott Chapman crossing a rocky ridge with trekking poles, with a mountain face behind" width="1200" height="800" loading="lazy" />
+        <figcaption>Crossing a ridge in the same race. Photo by Sarah Attar.</figcaption>
+      </figure>
+      <figure>
         <img class="hunting" src="/images/outside-hunting.webp" alt="J Scott Chapman kneeling behind a weathered stump and aiming a scoped rifle across a forested valley in fall" width="1000" height="1334" loading="lazy" />
-        <figcaption>Out with the rifle in October 2026.</figcaption>
+        <figcaption>Getting some rifle training in October 2026.</figcaption>
       </figure>
       <figure>
         <img src="/images/outside-mikko.webp" alt="Mikko, a black and white Karelian bear dog, sitting above a forested valley with snowy mountains behind" width="1200" height="900" loading="lazy" />
@@ -83,6 +91,7 @@ const schema = {
   .outside img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% 60%; border-radius: 6px; }
   .outside figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .outside figure:last-child:nth-child(odd) img { aspect-ratio: 3 / 2; object-position: 50% 100%; }
+  .outside .ridge { object-position: 30% 50%; }
   .outside .hunting { object-position: 50% 68%; }
   .outside figcaption { margin-top: .5rem; font-size: .95rem; }
 </style>
