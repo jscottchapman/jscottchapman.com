@@ -24,7 +24,7 @@
   - [ChatGPT integration development](https://jscottchapman.com/chatgpt-integration/). The [invoice example](https://jscottchapman.com/chatgpt-integration/#invoice-example) demonstrates a read-only MCP tool using fictional data. It runs locally in the browser without a ChatGPT connection.
   - [MCP server development](https://jscottchapman.com/mcp-server-development/). Tools and permissions for an existing API.
 - [AI product development](https://jscottchapman.com/ai-product-development/). I build web and mobile software and measure use after launch.
-- [AI skills and coding agent workshops](https://jscottchapman.com/ai-workshops/). Teams and meetups can invite me to work through a recurring task in ChatGPT, Claude or Codex.
+- [AI training for Missoula businesses](https://jscottchapman.com/ai-workshops/). I teach business owners and their staff to use ChatGPT and Claude. One-on-one training costs $300 and team training costs $1,500.
   - [OpenAI Codex workshop](https://jscottchapman.com/codex-workshop/). Reproduce a bug, test a change and review it.
   - [Claude Code workshop](https://jscottchapman.com/claude-code-workshop/). Build a skill around a recurring task.
 

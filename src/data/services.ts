@@ -16,6 +16,9 @@ interface Offer {
   action: string;
   // Replaces the line about a fixed-scope first engagement beside the main button.
   terms?: string;
+  // Town served and set prices, shown on the page and in its structured data.
+  area?: string;
+  prices?: { name: string; price: number; text: string }[];
 }
 
 interface Service extends Offer {
@@ -186,15 +189,21 @@ export const services: Service[] = [
   },
   {
     slug: 'ai-workshops',
-    name: 'AI skills and coding agent workshops',
-    description: 'I lead hands-on workshops for teams and meetups. Bring a recurring task and we’ll work through it in ChatGPT, Claude or Codex.',
-    updated: '2026-12-22',
+    name: 'AI training for Missoula businesses',
+    description: 'I teach Missoula business owners and their staff to use ChatGPT and Claude for everyday work. One-on-one training costs $300. Team training costs $1,500.',
+    updated: '2026-12-30',
     workshop: true,
-    question: 'What would you like to do again next week?',
+    area: 'Missoula, Montana',
+    prices: [
+      { name: 'One-on-one AI training', price: 300, text: '90 minutes for a business owner or manager. We work through one of your own tasks together.' },
+      { name: 'Team AI training', price: 1500, text: 'A half-day class at your Missoula office for 3 to 8 people. Everyone practices on work they already do.' },
+    ],
+    question: 'Which task would you like to spend less time on?',
     approach: [
-      'For a group that uses ChatGPT or Claude, we can take rough customer notes and turn them into a research brief. We’ll decide what the assistant should ask before it starts and how we’ll check the result.',
-      'For a software team, we can take a bug from a ticket to a reviewed change with Codex or Claude Code. We’ll use a failing test to show the difference between a plausible fix and one that handles the bug.',
-      'Someone else in the room then tries the instructions on a fresh example. We revise the steps together and your group keeps a copy to use again.',
+      'Bring one task you do every week. A contractor might bring a quote to write or a customer who needs a follow-up. We use ChatGPT or Claude, whichever you already have.',
+      'I show you how to give the assistant the details it needs and how to check what it writes. Then you try it yourself on a second example while I’m there to help.',
+      'You keep the written instructions we make, so you can use them again the next week. In a team class, someone else tries your instructions and we fix whatever confused them.',
+      'I also teach software teams and meetups to use Codex and Claude Code. Those workshops have their own pages.',
     ],
     examples: [
       { project: 'research-prompt', text: 'I made this Claude skill to turn a rough question into a research prompt. Read the source to see how it asks for missing details and spells out which sources to rule out.' },
@@ -202,10 +211,10 @@ export const services: Service[] = [
     sources: [{
       name: 'Teaching with a live build',
       href: '/about/#speaking',
-      text: 'At a free Missoula Public Library talk, I built and deployed a website from a spoken prompt in about six minutes. In a workshop, the group tries the task together.',
+      text: 'At a free Missoula Public Library talk, I built and deployed a website from a spoken prompt in about six minutes. In a class, you do the work yourself.',
     }],
-    start: 'I run workshops by invitation. Tell me who’s coming, which tools they use and one task they’d like to try.',
-    action: 'Invite me to lead a workshop',
+    start: 'Tell me what your business does, who wants to learn and one task you’d like to start with.',
+    action: 'Ask about AI training',
     specialties: [
       {
         slug: 'codex-workshop',

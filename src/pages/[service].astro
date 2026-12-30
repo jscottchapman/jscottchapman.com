@@ -17,7 +17,7 @@ export function getStaticPaths() {
   return servicePages.map(service => ({ params: { service: service.slug }, props: service }));
 }
 type Props = typeof servicePages[number];
-const { slug, name, description, question, approach, examples, sources = [], start, action, terms, workshop, parent, specialties } = Astro.props;
+const { slug, name, description, question, approach, examples, sources = [], start, action, terms, workshop, parent, specialties, area, prices = [] } = Astro.props;
 const back = parent ?? { name: 'All services', slug: 'services' };
 const destination = workshop ? '/contact/?topic=workshop' : bookingUrl;
 const invoices = slug === 'chatgpt-integration';
@@ -30,6 +30,8 @@ const schema = {
     '@type': 'Service',
     name, serviceType: name, description,
     url: new URL('/' + slug + '/', Astro.site).href,
+    areaServed: area,
+    offers: prices.length ? prices.map(p => ({ '@type': 'Offer', name: p.name, description: p.text, price: p.price, priceCurrency: 'USD' })) : undefined,
     provider: { '@type': 'Person', '@id': new URL('#scott', Astro.site).href, name: 'J Scott Chapman', url: Astro.site!.href },
   },
 };
@@ -59,6 +61,16 @@ const work = examples.map(({ project, text }) => {
         {!workshop && <span class="muted">{terms ?? 'My first engagement has a fixed scope and a fixed price.'}</span>}
       </div>
     </header>
+    {prices.length > 0 && (
+      <Panel title="Classes and prices" id="prices">
+        {prices.map(p => (
+          <article>
+            <h3>{p.name}: ${p.price.toLocaleString('en-US')}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </Panel>
+    )}
     <Panel title={question}>
       {specialties.length > 0 && <div slot="lead"><ServiceLinks pages={specialties} /></div>}
       <div class="prose">{approach.map(step => <p>{step}</p>)}</div>
@@ -81,10 +93,10 @@ const work = examples.map(({ project, text }) => {
         <LogList entries={writing} />
       </Panel>
     )}
-    <Panel title={workshop ? 'Invite me' : 'Where to start'}>
+    <Panel title={workshop && !prices.length ? 'Invite me' : 'Where to start'}>
       <div class="prose"><p>{start}</p></div>
       <a class="link" href={destination}>
-        {workshop ? 'Tell me about your group' : 'Choose a time to talk'} <Arrow direction={workshop ? 'right' : 'out'} />
+        {prices.length ? action : workshop ? 'Tell me about your group' : 'Choose a time to talk'} <Arrow direction={workshop ? 'right' : 'out'} />
       </a>
     </Panel>
   </article>

@@ -68,7 +68,7 @@ const schema = {
   let submissionId: string | undefined;
 
   if (new URLSearchParams(location.search).get('topic') === 'workshop') {
-    subject.value ||= 'AI workshop invitation';
+    subject.value ||= 'AI training or workshop';
     document.querySelector<HTMLElement>('.correspondence header p')!.textContent =
       'Tell me who’s coming, which AI tools you use and one task you’d like to try together.';
   }
