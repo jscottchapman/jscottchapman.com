@@ -53,7 +53,7 @@ export const questions = {
     },
     {
       q: 'Can Codex and Claude Code work together?',
-      a: 'Yes. In my fork of Factory, Codex can write a change and Claude can review the diff with read-only access. The reviewer reports issues and the writer handles corrections. At Do It True, I make the merge decision.',
+      a: 'Yes. In my fork of Factory, Codex can write a change and Claude can review the diff with read-only access. The reviewer reports issues and the writer handles corrections. I make the merge decision.',
     },
     {
       q: 'How do I keep an incorrect change out of production?',
@@ -127,7 +127,7 @@ export const questions = {
     },
     {
       q: 'Can you build both the web and phone apps?',
-      a: 'Yes. I build both for Do It True. I start with one customer task and decide which steps belong on a phone and which are easier at a desk.',
+      a: 'Yes. I built both for Music Unincorporated. I start with one customer task and decide which steps belong on a phone and which are easier at a desk.',
     },
     {
       q: 'What did you actually measure at TechFix?',

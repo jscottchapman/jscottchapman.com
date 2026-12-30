@@ -10,7 +10,7 @@ export function getStaticPaths() {
 type Props = typeof currentWork[number];
 const { slug, name, organization, status, description, detail, artifact } = Astro.props;
 ---
-<Base title={`${name} for ${organization} · J Scott Chapman`} {description}>
+<Base title={`${name}${organization ? ` for ${organization}` : ''} · J Scott Chapman`} {description}>
   <div class="reading">
     <a class="home" href="/work/"><Arrow direction="back" /> Work</a>
     <h1>{name}</h1>

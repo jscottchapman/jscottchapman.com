@@ -9,7 +9,7 @@ import { current, currentWork } from '../data/projects';
     <article>
       <div class="skilltitle">
         <h3><a href={project.href}>{project.name} <Arrow /></a></h3>
-        <span class="meta">{project.organization}</span>
+        <span class="meta">{project.organization ?? project.status}</span>
       </div>
       <p>{project.description}</p>
     </article>

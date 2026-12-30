@@ -33,7 +33,7 @@ export const currentWork = [
   {
     slug: 'name-my-offer',
     name: 'Name My Offer',
-    organization: 'Do It True',
+    organization: undefined,
     status: 'In progress' as const,
     description: 'I’m building a tool that helps people in the trades name a service and write an ad for it.',
     detail: 'An owner describes the job and where they work. The tool suggests names for the offer. They pick one and see how it reads in an ad.',
