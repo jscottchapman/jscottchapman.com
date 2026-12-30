@@ -11,7 +11,7 @@ const PAGES = [
   { path: '/startup-coaching/', heading: /^Strategy coaching for startups and software businesses$/ },
   { path: '/ai-assisted-software-development/', heading: /^AI-assisted software development consulting$/ },
   { path: '/ai-integrations/', heading: /^ChatGPT and Claude integrations$/ },
-  { path: '/ai-workshops/', heading: /^AI skills and coding agent workshops$/ },
+  { path: '/ai-workshops/', heading: /^AI training for Missoula businesses$/ },
   { path: '/codex-consulting/', heading: /^OpenAI Codex consulting$/ },
   { path: '/chatgpt-integration/', heading: /^ChatGPT integration development$/ },
   { path: '/codex-workshop/', heading: /^OpenAI Codex workshop$/ },

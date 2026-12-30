@@ -136,16 +136,24 @@ export const questions = {
   ],
   'ai-workshops': [
     {
-      q: 'Does everyone need to know how to code?',
-      a: 'No. A group that uses ChatGPT or Claude can start with a task like turning notes into a research brief. For developers, I can run a session on testing and reviewing code.',
+      q: 'How much does AI training cost in Missoula?',
+      a: 'I charge $300 for a 90-minute one-on-one session. A half-day class for a team of 3 to 8 people costs $1,500.',
     },
     {
-      q: 'Can we use an example from our business?',
-      a: 'Yes. Bring an example you can share with the whole group. Replace names, customer records and sensitive details before the session. We can also use a fictional example with the same decision.',
+      q: 'Can you train my employees to use ChatGPT?',
+      a: 'Yes. I come to your Missoula office and teach 3 to 8 people at once. Each person practices on a task from their own job. We can use Claude instead if your business already has it.',
     },
     {
-      q: 'How is a workshop different from the cohort class?',
-      a: 'You can invite me to work with your group on one task now. The cohort class is still in planning. Joining its waitlist is separate from arranging a workshop.',
+      q: 'Is this for beginners?',
+      a: 'Yes. You don’t need to know how to code, and you don’t need to have used AI before.',
+    },
+    {
+      q: 'Can we use real work from our business?',
+      a: 'Yes. Replace customer names, records and other private details before the session. We can also use a made-up example that works the same way.',
+    },
+    {
+      q: 'What if I’d rather have you automate the task?',
+      a: 'I do that too. My local automation work and its prices are at missoula.business.',
     },
   ],
   'codex-workshop': [
