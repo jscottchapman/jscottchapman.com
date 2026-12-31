@@ -23,7 +23,7 @@ const template = `<!doctype html><html lang="en"><meta charset="utf-8">
 * { margin:0; box-sizing:border-box }
 body { width:1200px; height:630px; overflow:hidden; color:#131c31; font:30px/1.28 Body; padding:62px 72px; }
 header { display:flex; align-items:center; gap:18px; font:32px Archivo; letter-spacing:-.035em }
-header img { width:76px; height:76px; object-fit:cover; object-position:50% 35%; border-radius:50% }
+header img { width:76px; height:76px; object-fit:cover; object-position:50% 0; border-radius:50% }
 header span { margin-left:auto; color:#1749dd; font:28px Body; letter-spacing:0 }
 main { height:438px; width:610px; display:flex; flex-direction:column; justify-content:center }
 h1 { font:82px/.99 Archivo; letter-spacing:-.04em; text-wrap:balance; overflow-wrap:anywhere }
@@ -32,7 +32,7 @@ aside { position:absolute; bottom:0; right:0; width:500px; height:430px; overflo
 aside img { width:100%; height:100%; object-fit:cover; object-position:40% 50% }
 </style>
 <header><img src="${dataUrl(
-  'images/portrait.webp',
+  'images/portrait-work-shirt.webp',
   'image/webp'
 )}">J Scott Chapman <span>jscottchapman.com</span></header>
 <main><h1></h1><p></p></main>
