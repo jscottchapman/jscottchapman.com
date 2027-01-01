@@ -55,6 +55,8 @@ const schema = {
 </Base>
 
 <script>
+  import { track } from '../lib/track';
+
   const form = document.querySelector<HTMLFormElement>('#message')!;
   const email = form.querySelector<HTMLInputElement>('[name=email]')!;
   const subject = form.querySelector<HTMLInputElement>('[name=subject]')!;
@@ -138,6 +140,7 @@ const schema = {
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
+      track('contact_message');
     } catch {
       error.querySelector('a')!.href = draft();
       error.hidden = false;

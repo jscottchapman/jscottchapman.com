@@ -24,6 +24,8 @@ const status = waitlist ? 'You’re on the waitlist.' : 'You’re on the list.';
   </div>
 </div>
 <script>
+  import { track } from '../lib/track';
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-form]')) {
     const form = root.querySelector('form')!;
     const submit = form.querySelector('button')!;
@@ -47,6 +49,7 @@ const status = waitlist ? 'You’re on the waitlist.' : 'You’re on the list.';
         root.querySelector<HTMLElement>('.gate')!.hidden = true;
         done.hidden = false;
         done.focus();
+        track('waitlist' in root.dataset ? 'waitlist_signup' : 'newsletter_signup', { campaign: root.dataset.campaign! });
       } catch {
         error.hidden = false;
         submit.disabled = false;
