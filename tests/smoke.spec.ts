@@ -161,12 +161,6 @@ test('primary nav reaches every section from the homepage', async ({ page }) => 
   }
 });
 
-test('Google Analytics tag is present sitewide', async ({ page }) => {
-  await page.goto('/');
-  const gaScript = page.locator('script[src*="googletagmanager.com/gtag/js"]');
-  await expect(gaScript).toHaveAttribute('src', /G-8XPSMSKQG8/);
-});
-
 test('the Alpine favicon has a fresh URL and a working fallback', async ({ page }) => {
   await page.goto('/');
   const svg = page.locator('link[rel="icon"][type="image/svg+xml"]');

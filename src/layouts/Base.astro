@@ -79,12 +79,18 @@ const nav = [
         if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch {}
     </script>
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-8XPSMSKQG8"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-8XPSMSKQG8');
+      // Only the live site reports visits. Local runs, tests and Vercel previews send nothing.
+      if (location.hostname === 'jscottchapman.com') {
+        gtag('js', new Date());
+        gtag('config', 'G-8XPSMSKQG8');
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-8XPSMSKQG8';
+        document.head.append(tag);
+      }
     </script>
   </head>
   <body>

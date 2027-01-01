@@ -49,7 +49,7 @@ const schema = {
     <p>{tagline}</p>
     <div class="actions">
       <a href="#source" class="link major">Read the source <Arrow /></a>
-      <a class="link download" href={download} download>Download {download.endsWith('.zip') ? '(.zip)' : '(.skill)'}</a>
+      <a class="link download" href={download} download data-skill-download={slug}>Download {download.endsWith('.zip') ? '(.zip)' : '(.skill)'}</a>
     </div>
     <p class="muted">Free. No email required. {downloadBlurb}</p>
   </header>
@@ -58,7 +58,7 @@ const schema = {
       <div class="source">
         <div class="source-bar">
           <span class="source-name">{file.label}</span>
-          <button class="copy-btn" data-copy-btn type="button" aria-live="polite">Copy</button>
+          <button class="copy-btn" data-copy-btn data-skill={slug} data-file={file.label} type="button" aria-live="polite">Copy</button>
         </div>
         <pre tabindex="0" aria-label={file.label} data-copy-source>{file.source}</pre>
       </div>
@@ -71,12 +71,18 @@ const schema = {
   <ProjectLog {slug} />
   <Signup campaign={slug} />
   <script>
+    import { track } from '../lib/track';
+
+    for (const link of document.querySelectorAll<HTMLElement>('[data-skill-download]')) {
+      link.addEventListener('click', () => track('skill_download', { skill: link.dataset.skillDownload! }));
+    }
     for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]')) {
       const pre = button.closest('.source')!.querySelector('pre')!;
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(pre.textContent ?? '');
           button.textContent = 'Copied';
+          track('skill_copy', { skill: button.dataset.skill!, file: button.dataset.file! });
         } catch {
           const range = document.createRange();
           range.selectNodeContents(pre);
