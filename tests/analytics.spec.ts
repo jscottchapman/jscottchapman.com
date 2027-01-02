@@ -24,6 +24,11 @@ async function serveAs(page: Page, origin: string, baseURL: string) {
   });
 }
 
+/** Playwright announces itself as automated. Look like an ordinary visitor instead. */
+const browseAsPerson = (page: Page) => page.addInitScript(() => {
+  Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+});
+
 /** Events queued for Analytics, whether or not the tag is loaded. */
 const events = (page: Page) => page.evaluate(() =>
   ((window as unknown as { dataLayer: ArrayLike<unknown>[] }).dataLayer)
@@ -32,6 +37,7 @@ const events = (page: Page) => page.evaluate(() =>
     .map(entry => entry.slice(1)));
 
 test('the live site loads Google Analytics on every kind of page', async ({ page, baseURL }) => {
+  await browseAsPerson(page);
   const requests = await watchGoogle(page);
   await serveAs(page, 'https://jscottchapman.com', baseURL!);
   for (const path of ['/', '/skills/research-prompt/', '/contact/']) {
@@ -42,6 +48,7 @@ test('the live site loads Google Analytics on every kind of page', async ({ page
 });
 
 test('local runs and Vercel previews send nothing to Google', async ({ page, baseURL }) => {
+  await browseAsPerson(page);
   const requests = await watchGoogle(page);
   const preview = 'https://jscottchapmancom.vercel.app';
   await serveAs(page, preview, baseURL!);
@@ -50,6 +57,44 @@ test('local runs and Vercel previews send nothing to Google', async ({ page, bas
     await expect(page.locator('main h1')).toBeVisible();
   }
   expect(requests).toEqual([]);
+});
+
+test('the live site does not count automated browsers', async ({ page, baseURL }) => {
+  const requests = await watchGoogle(page);
+  await serveAs(page, 'https://jscottchapman.com', baseURL!);
+  await page.goto('https://jscottchapman.com/');
+  await expect(page.locator('main h1')).toBeVisible();
+  expect(requests).toEqual([]);
+});
+
+test('a browser can be left out of the count and added back', async ({ page, baseURL }) => {
+  await browseAsPerson(page);
+  const requests = await watchGoogle(page);
+  await serveAs(page, 'https://jscottchapman.com', baseURL!);
+  const status = page.locator('.analytics-status');
+
+  await page.goto('https://jscottchapman.com/?analytics=off');
+  await expect(status).toHaveText('Visits from this browser are not counted.');
+  await page.goto('https://jscottchapman.com/skills/');
+  await expect(page.locator('main h1')).toBeVisible();
+  await expect(status).toBeHidden();
+  expect(requests).toEqual([]);
+
+  await page.goto('https://jscottchapman.com/?analytics=on');
+  await expect(status).toHaveText('Visits from this browser are counted.');
+  await expect.poll(() => requests.length).toBe(1);
+});
+
+test('booking taps are recorded from the header and from service pages', async ({ page }) => {
+  await page.route('https://timetuna.com/**', route => route.abort());
+  await page.goto('/startup-coaching/');
+  const links = page.locator('a[href^="https://timetuna.com/"]');
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  // Stay on the page so the recorded events can be read.
+  await page.evaluate(() => document.addEventListener('click', event => event.preventDefault()));
+  for (let i = 0; i < count; i++) await links.nth(i).click();
+  expect(await events(page)).toEqual(Array(count).fill(['book_call_click', {}]));
 });
 
 test('downloading and copying a skill are recorded', async ({ page }) => {

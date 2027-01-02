@@ -82,8 +82,16 @@ const nav = [
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      // Only the live site reports visits. Local runs, tests and Vercel previews send nothing.
-      if (location.hostname === 'jscottchapman.com') {
+      // Visit /?analytics=off once in a browser to stop counting it, or /?analytics=on to undo that.
+      let counted = true;
+      try {
+        const choice = new URLSearchParams(location.search).get('analytics');
+        if (choice === 'off') localStorage.setItem('analytics', 'off');
+        if (choice === 'on') localStorage.removeItem('analytics');
+        counted = localStorage.getItem('analytics') !== 'off';
+      } catch {}
+      // Only the live site reports visits, and not from browsers that say they are automated.
+      if (location.hostname === 'jscottchapman.com' && counted && !navigator.webdriver) {
         gtag('js', new Date());
         gtag('config', 'G-8XPSMSKQG8');
         const tag = document.createElement('script');
@@ -114,9 +122,26 @@ const nav = [
         <a href="/projects/">Projects</a>
         <a href="/about/">About</a>
         <button class="theme" type="button" hidden>Dark mode</button>
+        <span class="analytics-status" role="status" hidden></span>
       </footer>
     </div>
     <script>
+      import { track } from '../lib/track';
+      import { bookingUrl } from '../data/contact';
+
+      for (const link of document.querySelectorAll(`a[href="${bookingUrl}"]`)) {
+        link.addEventListener('click', () => track('book_call_click'));
+      }
+
+      if (new URLSearchParams(location.search).has('analytics')) {
+        const status = document.querySelector<HTMLElement>('.analytics-status')!;
+        let off = false;
+        try { off = localStorage.getItem('analytics') === 'off'; } catch {}
+        status.hidden = false;
+        status.textContent = off ? 'Visits from this browser are not counted.' : 'Visits from this browser are counted.';
+        status.scrollIntoView();
+      }
+
       const root = document.documentElement;
       const toggle = document.querySelector<HTMLButtonElement>('.theme')!;
       function displayMode() {
