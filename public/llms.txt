@@ -37,7 +37,7 @@ Free Claude skills (Claude Code or a Claude app), no email required. Each page s
 - [Magical Service Design](https://jscottchapman.com/skills/magical-service-design/) (2026): A brainstorm partner that refuses to be boring. Describe a customer moment and get back service ideas ranked by how audacious they are.
 
 ## Key Facts
-- Founder of Ravenview Services (2016–present)
+- Founder of Ravenview Services (2017–present)
 - 10+ years building full-stack web applications
 - Specializes in HIPAA-compliant healthcare platforms, medical device integrations, and AI/agentic systems
 - Four AWS AI/ML certifications (2025)
